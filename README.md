@@ -1,6 +1,6 @@
-# PGFinders marketing website
+# Habirove marketing website
 
-A responsive static marketing site for PGFinders, using the forest-green / warm-ivory / muted-gold brand identity. It is intentionally separate from the Expo mobile app repository so marketing-site changes don't destabilize the app.
+A responsive static marketing site for Habirove (formerly PGFinders), using the forest-green / warm-ivory / muted-gold brand identity. It is intentionally separate from the Expo mobile app repository so marketing-site changes don't destabilize the app.
 
 ## What's included
 
@@ -12,7 +12,7 @@ A responsive static marketing site for PGFinders, using the forest-green / warm-
 - `privacy.html` — launch-stage privacy notice for early-access signups
 - `robots.txt` and `sitemap.xml` — basic discovery metadata
 - `assets/pgfinders-mark.svg` — brand mark / favicon
-- `assets/pgfinders-linkedin-cover.png` — current LinkedIn cover artwork
+- `assets/pgfinders-linkedin-cover.png` — legacy LinkedIn cover artwork (replace before the full rebrand)
 - `netlify.toml` — static publish configuration and basic response headers
 
 ## Preview locally
@@ -55,7 +55,7 @@ The form is configured using Netlify's native HTML form attributes. If your curr
 
 ## Before production
 
-- Replace the sample accommodation photography with PGFinders-owned photos or licensed images before a large public launch. Current imagery is loaded from Unsplash URLs and requires internet access.
+- Replace the sample accommodation photography with Habirove-owned photos or licensed images before a large public launch. Current imagery is loaded from Unsplash URLs and requires internet access.
 - Verify Netlify form capture in a deployed preview.
 - Add the production app link once the mobile/web app has a stable public URL; do not send users to an unfinished login flow.
 - Review the launch-stage `privacy.html` and confirm your data-retention process/contact channel with the team before collecting signups at scale. The page does not invent an email address or claim live listing verification.
