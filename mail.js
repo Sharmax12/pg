@@ -39,9 +39,9 @@ app.post('/api/subscribe', (req, res) => {
     // Design the custom transactional launch email parameters
     // Locate this block around line 25-30 of your server.js file
 const designTemplateOptions = {
-    from: '"PG Finders" <aniruddhsharma669@gmail.com>',
+    from: '"Habirove" <aniruddhsharma669@gmail.com>',
     to: userTargetEmail,
-    subject: "Welcome to PG Finders — You're on the waitlist! 🎉",
+    subject: "Welcome to Habirove — You're on the waitlist! 🎉",
 
     html: `
     <div style="
@@ -62,7 +62,7 @@ const designTemplateOptions = {
                 color:#22C55E;
                 font-size:30px;
             ">
-                Welcome to PG Finders 👋
+                Welcome to Habirove 👋
             </h1>
 
             <p style="
@@ -80,7 +80,7 @@ const designTemplateOptions = {
         </p>
 
         <p style="font-size:16px; line-height:1.8;">
-            Thank you for joining the <strong>PG Finders</strong> waitlist.
+            Thank you for joining the <strong>Habirove</strong> waitlist.
         </p>
 
         <p style="font-size:16px; line-height:1.8;">
@@ -92,7 +92,7 @@ const designTemplateOptions = {
         </p>
 
         <p style="font-size:16px; line-height:1.8;">
-            As one of our early supporters, you'll be among the first to know when we launch and receive early access to PG Finders.
+            As one of our early supporters, you'll be among the first to know when we launch and receive early access to Habirove.
         </p>
 
         <div style="
@@ -102,7 +102,7 @@ const designTemplateOptions = {
             margin:30px 0;
             border-radius:8px;
         ">
-            <strong>Why PG Finders?</strong><br><br>
+            <strong>Why Habirove?</strong><br><br>
 
             ✓ Verified PG listings<br>
             ✓ Transparent pricing<br>
@@ -120,7 +120,7 @@ const designTemplateOptions = {
             Warm regards,<br><br>
 
             <strong>Aniruddh Sharma</strong><br>
-            Founder, PG Finders<br>
+            Founder, Habirove<br>
             🌐 <a href="https://pgfinders.com" style="color:#22C55E; text-decoration:none;">pgfinders.com</a>
         </p>
 
@@ -136,8 +136,8 @@ const designTemplateOptions = {
             font-size:13px;
             line-height:1.6;
         ">
-            You're receiving this email because you joined the PG Finders waitlist.<br>
-            © 2026 PG Finders. All rights reserved.
+            You're receiving this email because you joined the Habirove waitlist.<br>
+            © 2026 Habirove. All rights reserved.
         </p>
 
     </div>
