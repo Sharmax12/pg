@@ -28,8 +28,8 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#products">Explore Habirove</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#faq">FAQs</a>
+        <a href="#budget">Budget calculator</a>
+        <a href="#owners">For owners</a>
         <a href="/download/" class="nav-cta">Get the app <span aria-hidden="true">↓</span></a>
         <a href="#early-access" class="nav-cta">Get early access <span aria-hidden="true">↗</span></a>
       </nav>
@@ -45,8 +45,8 @@
           <h1>Find your place.<br><em>Live better.</em></h1>
           <p class="hero-lede">Find PGs and shared stays with clearer information about rent, food, amenities and location. Make your next move with more confidence.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#early-access">Get early access <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="/download/">Get the app <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#budget">Plan your budget <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-proof">
             <div class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 4.5-3.2 7.4-8 9-4.8-1.6-8-4.5-8-9V7z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
@@ -81,8 +81,8 @@
         <div class="section-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> One brand. A more connected experience.</span><h2 id="product-title">Your next move,<br><em>made more thoughtful.</em></h2><p>Start with accommodation discovery. We are building toward a more connected experience for residents and property owners.</p></div>
         <div class="product-grid">
           <article class="product-card"><span class="product-index">01 / DISCOVER</span><h3>Find your fit.</h3><p>Explore PGs by location, budget and everyday needs.</p><a class="text-link" href="/download/">Get the app <span aria-hidden="true">→</span></a></article>
-          <article class="product-card"><span class="product-index">02 / COMPARE</span><h3>See the whole picture.</h3><p>Our goal is to make it easier to compare rent, deposits, meals and amenities in one place.</p><span class="product-status">Product direction</span></article>
-          <article class="product-card"><span class="product-index">03 / OWNERS</span><h3>Better connections.</h3><p>We are exploring tools to help property owners present clearer information to prospective residents.</p><span class="product-status">Planned</span></article>
+          <article class="product-card"><span class="product-index">02 / COMPARE</span><h3>See the whole picture.</h3><p>Our goal is to make it easier to compare rent, deposits, meals and amenities in one place.</p><a class="text-link" href="#budget">Try the budget calculator <span aria-hidden="true">→</span></a></article>
+          <article class="product-card"><span class="product-index">03 / OWNERS</span><h3>Better connections.</h3><p>Prepare accommodation details and track review progress in our developing owner workspace.</p><a class="text-link" href="#owners">Explore the owner workspace <span aria-hidden="true">→</span></a></article>
         </div>
       </div>
     </section>
@@ -125,6 +125,22 @@
       </div>
     </section>
 
+    <section class="section-pad budget-section" id="budget" aria-labelledby="budget-title">
+      <div class="container budget-grid">
+        <div><span class="eyebrow"><span class="eyebrow-dot"></span> HABIROVE COMPARE</span><h2 id="budget-title">Know your real <em>budget.</em></h2><p>Rent is only the beginning. Estimate recurring living expenses and the money you may need before moving in.</p>
+          <div class="budget-result" aria-live="polite" aria-atomic="true"><span>ESTIMATED MONTHLY COST</span><strong id="monthly-total">Incomplete</strong><span>FIRST MONTH + DEPOSIT</span><strong id="upfront-total">Incomplete</strong><p id="budget-status">Enter rent and all four monthly extras to calculate a total.</p></div>
+        </div>
+        <div class="budget-panel"><form id="budget-form" autocomplete="off"><div class="budget-fields">
+          <label for="budget-rent">Monthly rent<span class="budget-field"><span aria-hidden="true">₹</span><input id="budget-rent" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="8000"></span></label><label for="budget-deposit">Security deposit<span class="budget-field"><span aria-hidden="true">₹</span><input id="budget-deposit" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="8000"></span></label><label for="budget-food">Extra food / month<span class="budget-field"><span aria-hidden="true">₹</span><input id="budget-food" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="2000"></span></label><label for="budget-electricity">Electricity / month<span class="budget-field"><span aria-hidden="true">₹</span><input id="budget-electricity" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="500"></span></label><label for="budget-laundry">Laundry / month<span class="budget-field"><span aria-hidden="true">₹</span><input id="budget-laundry" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="300"></span></label><label for="budget-other">Other recurring / month<span class="budget-field"><span aria-hidden="true">₹</span><input id="budget-other" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="200"></span></label>
+          </div><p class="budget-note">All figures are entered by you. Blank means unknown; enter 0 only for an included or non-applicable expense. Brokerage and other one-time fees are excluded. A deposit may be refundable. This calculator does not send or store your inputs.</p><div class="budget-actions"><button class="button button-primary" type="submit">Calculate</button><button class="text-link" type="reset">Reset</button></div></form><noscript><p>Enable JavaScript to use the calculator.</p></noscript></div>
+      </div>
+    </section>
+    <section class="section-pad owners-section" id="owners" aria-labelledby="owners-title">
+      <div class="container owners-grid"><div><span class="eyebrow"><span class="eyebrow-dot"></span> HABIROVE OWNERS</span><h2 id="owners-title">A better way to <em>present your property.</em></h2><p>Our developing owner workspace helps you prepare structured accommodation submissions, revise details and follow moderation progress.</p><a class="button button-primary" href="/download/">Get the app <span aria-hidden="true">→</span></a><p class="budget-note">Owner access depends on the app build and backend setup. Approval is not automatic publication or ownership verification.</p></div>
+        <div class="owner-process"><h3>From property to submission</h3><ol><li><strong>Prepare your details</strong><span>Rent, deposit, rooms, meals, amenities and availability.</span></li><li><strong>Save or submit for review</strong><span>Keep a draft or request moderation when ready.</span></li><li><strong>Track the review</strong><span>See requests for changes and approval status.</span></li></ol><p>Occupancy, enquiries and rent collection are future concepts, not live services.</p></div>
+      </div>
+    </section>
+
     <section class="early-section section-pad" id="early-access">
       <div class="container early-card">
         <div class="early-orbit orbit-one"></div><div class="early-orbit orbit-two"></div>
@@ -156,9 +172,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main"><a class="brand footer-brand" href="#top"><img src="/assets/pgfinders-mark.svg" alt="" width="42" height="42"><span class="brand-word"><strong>Habi</strong><span>rove</span></span></a><p>Beyond accommodation. Better everyday living.</p><div class="footer-links"><a href="#why-habirove">Why Habirove</a><a href="#how-it-works">How it works</a><a href="https://www.linkedin.com/company/pgfinders" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/about.html">About us</a><a href="/privacy.html">Privacy</a></div></div>
+    <div class="container footer-main"><a class="brand footer-brand" href="#top"><img src="/assets/pgfinders-mark.svg" alt="" width="42" height="42"><span class="brand-word"><strong>Habi</strong><span>rove</span></span></a><p>Beyond accommodation. Better everyday living.</p><div class="footer-links"><a href="#budget">Budget calculator</a><a href="#owners">For owners</a><a href="https://www.linkedin.com/company/pgfinders" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/about.html">About us</a><a href="/privacy.html">Privacy</a></div></div>
     <div class="container footer-bottom"><span>© <span id="year"></span> Habirove. Built with residents in mind.</span><span>Starting in Delhi, India.</span></div>
   </footer>
   <script src="/script.js" defer></script>
+  <script src="/budget.js" defer></script>
 </body>
 </html>
