@@ -137,3 +137,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(max-width:900px){.nav-wrap{height:72px}.menu-toggle{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:12px;min-width:44px;min-height:44px;align-items:center;justify-content:center}.menu-toggle span{width:19px;height:2px;background:var(--green);display:block}.primary-nav{display:none;position:absolute;left:18px;right:18px;top:71px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px;flex-direction:column;align-items:stretch;gap:0}.primary-nav.open{display:flex}.primary-nav>a{padding:12px 10px}.primary-nav .nav-cta{justify-content:center;margin-top:7px}.why-section .container{grid-template-columns:1fr;gap:28px}}
 @media(max-width:800px){.section-pad{padding-block:64px}.hero.section-pad{padding-block:44px 38px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(42px,8.8vw,64px);letter-spacing:-.035em}.hero-break{display:none}.hero-lede{font-size:17px}.hero-visual{max-width:none}.hero-actions{gap:16px}.launch-note{margin-top:22px}.value-item{font-size:13px}.product-grid{grid-template-columns:1fr}.product-grid .product-card{padding:22px 0}.product-grid .product-card+.product-card{border-left:0;border-top:1px solid var(--line);padding-left:0}.section-heading{margin-bottom:24px}.how-photo-wrap{width:100%;max-width:none;aspect-ratio:4/3}.early-side{display:none}.early-content{padding:32px 25px}.footer-main>p{margin:0}.footer-links{gap:6px 20px}}
 @media(max-width:480px){.hero h1{font-size:clamp(37px,10vw,48px)}.hero-actions{align-items:flex-start;flex-direction:column;gap:5px}.hero-actions .button{width:100%}.value-grid{gap:12px}.value-item{padding-left:0}.value-item:nth-child(odd){border-right:0}.early-content{padding:28px 20px}.faq-list summary{font-size:15px}.footer-main>p{margin:0}.budget-panel{padding:18px}}
+
+/* Quieter pass: one focal point, restrained surfaces, no decorative movement. */
+.hero h1{font-size:clamp(44px,4.8vw,66px)}
+.hero h1 em{color:var(--green)}
+.hero-figure .hero-room{border-radius:12px}
+.hero-actions .button,.nav-cta{box-shadow:none}
+.button:hover,.nav-cta:hover{transform:none;box-shadow:none;background:var(--deep)}
+.button-gold:hover{background:#f0d39b}
+.text-link:hover span{transform:none}
+.product-section{border-top:1px solid var(--line)}
+.budget-result{background:#fdfbf5;color:var(--ink);border:1px solid #c5cbbd}
+.budget-result>span{color:#53645a;letter-spacing:0}
+.budget-result>strong{color:var(--green)}
+.budget-result p{color:var(--muted)}
+.early-card{display:block;background:#f0eadf;color:var(--ink);border:1px solid var(--line)}
+.early-content{padding:44px 48px;max-width:760px}
+.early-content h2{font-size:clamp(32px,4vw,48px);color:var(--ink)}
+.early-content>p,.early-content .form-note{color:var(--muted)!important}
+.early-content .form-note a{color:var(--green)!important}
+.early-card .waitlist-form input[type=email]{background:var(--white);color:var(--ink);border-color:#a6b1a6}
+.early-card .waitlist-form input[type=email]::placeholder{color:var(--muted)}
+.early-card .waitlist-form input[type=email]:focus{border-color:var(--green);box-shadow:none}
+.early-card .button-gold{background:var(--green);color:var(--white)}
+.early-card .button-gold:hover{background:var(--deep)}
+.early-card :focus-visible{outline-color:var(--green)}
+.early-card .waitlist-status{color:var(--ink)!important}
+.waitlist-status[role=alert]{color:#8b2424!important}
+@media(max-width:800px){.hero h1{font-size:clamp(42px,8.8vw,60px)}.early-content{padding:32px 25px}}
+@media(max-width:480px){.hero h1{font-size:clamp(37px,10vw,48px)}.early-content{padding:28px 20px}}
