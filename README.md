@@ -68,3 +68,15 @@ The form is configured using Netlify's native HTML form attributes. If your curr
 - Mobile app: Expo application from `application_Pg_finders`
 
 This is a proposed split, not a claim that the subdomain or app is configured today.
+
+
+## Impeccable design workflow (developer-only)
+
+The project uses the upstream [Impeccable](https://github.com/pbakaus/impeccable) design playbooks. Install the pinned Codex skill in a local checkout with Node 18.19+:
+
+```sh
+npm run design:install
+```
+
+Restart Codex, approve the project's design hook in `/hooks` if you choose to enable it, then use `$impeccable critique index.html` or `$impeccable polish index.html`. PRODUCT.md and DESIGN.md describe the existing product and visual direction. Run `npm run design:check` for source detection and `npm run design:check:live` for the deployed page (requires Chrome or Edge). Exit code 2 indicates findings; exit code 1 means a scan failure. Check mobile and desktop in a browser before merging. The installer is a developer command, never part of the Netlify build.
+

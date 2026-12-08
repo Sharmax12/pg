@@ -1,2 +1,15 @@
 node_modules/
 .env
+
+# Impeccable local runtime artifacts
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/*.png
+.impeccable/review/
+.impeccable/questions/
+.impeccable/live/sessions/
+.impeccable/live/server.json
+.impeccable/live/cache/
+.impeccable/live/previews/
+.impeccable/live/annotations/

@@ -3,7 +3,7 @@
   const nav = document.querySelector('#primary-nav');
   const year = document.querySelector('#year');
   const form = document.querySelector('#waitlist-form');
-  const formNote = document.querySelector('#form-note');
+  const formNote = document.querySelector('#waitlist-status');
   const submitButton = form?.querySelector('button[type="submit"]');
 
   if (year) year.textContent = String(new Date().getFullYear());
@@ -13,6 +13,14 @@
       const isOpen = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(isOpen));
       menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+        menuButton.focus();
+      }
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       nav.classList.remove('open');
@@ -30,7 +38,9 @@
       const configuredApiUrl = window.PGFINDERS_API_URL;
       const apiUrl = configuredApiUrl ||
         (isLocalPreview ? 'http://localhost:3000' : window.location.origin);
-      const email = new FormData(form).get('email');
+      const formData = new FormData(form);
+      if (formData.get('bot-field')) return;
+      const email = formData.get('email');
 
       submitButton.disabled = true;
       submitButton.setAttribute('aria-busy', 'true');
