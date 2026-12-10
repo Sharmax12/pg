@@ -100,3 +100,13 @@
   to = "https://www.habirove.com/download/"
   status = 301
   force = true
+
+[[headers]]
+  for = "/thanks.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"

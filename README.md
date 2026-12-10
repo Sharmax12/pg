@@ -65,3 +65,17 @@ npm run design:install
 
 Restart Codex, approve the project's design hook in `/hooks` if you choose to enable it, then use `$impeccable critique index.html` or `$impeccable polish index.html`. PRODUCT.md and DESIGN.md describe the existing product and visual direction. Run `npm run design:check` for source detection and `npm run design:check:live` for the deployed page (requires Chrome or Edge). Exit code 2 indicates findings; exit code 1 means a scan failure. Check mobile and desktop in a browser before merging. The installer is a developer command, never part of the Netlify build.
 
+
+
+## Search visibility and release checks
+
+- Run `npm run seo:check` locally (Node 20+; no dependencies required for this check). It checks the sitemap, canonical URLs, title uniqueness, headings, JSON-LD and local links.
+- After deployment, verify `https://www.habirove.com/robots.txt`, `https://www.habirove.com/sitemap.xml`, all seven public pages and a genuinely missing URL returning HTTP 404. Confirm the primary domain, HTTPS and old public-page redirects in Netlify. Do not redirect legacy API endpoints without a mobile-app migration.
+- Verify both old and new domains in Google Search Console; submit the sitemap and request indexing for the homepage and new guides. Use Change of Address only after the redirects and ownership are confirmed.
+- Verify the canonical site in Bing Webmaster Tools and submit the sitemap. The IndexNow key file is public and is not an account secret. After the key is live, notify changed URLs with `npm run seo:indexnow -- / /about.html /guides/pg-near-nsut/ /guides/pg-safety-checklist/ /guides/pg-budget-delhi/`. Do not repeatedly submit unchanged URLs. This is not Google's indexing API.
+- Review PageSpeed Insights on mobile and desktop; track actual LCP, INP and CLS instead of assuming a passing score. Check keyboard navigation, contrast, mobile layouts, the form and APK link in a deployed preview.
+- Keep useful first-party guides updated as evidence changes. No fake inventory, reviews, certificates or unsupported claims. Do not create thin locality pages. Publish original research only with methodology, dates and appropriate consent.
+- Search crawlers are permitted; OpenAI search access is explicit. Existing wildcard access for other bots is unchanged. Google says llms.txt is not required for its AI features; there is no special AI ranking guarantee.
+- Update genuine social profiles to link to the canonical domain. Do not create a Google Business Profile unless the business meets in-person eligibility requirements.
+
+References: [Google AI search guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Google Search Essentials](https://developers.google.com/search/docs/essentials), [OpenAI crawlers](https://developers.openai.com/api/docs/bots), [IndexNow protocol](https://www.indexnow.org/documentation), [Google Business Profile eligibility](https://support.google.com/business/answer/13763036).
