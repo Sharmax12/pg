@@ -14,3 +14,95 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Public website migration only. Preserve legacy API and function endpoints.
+[[redirects]]
+  from = "https://pgfinders.com/"
+  to = "https://www.habirove.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pgfinders.com/index.html"
+  to = "https://www.habirove.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pgfinders.com/download/"
+  to = "https://www.habirove.com/download/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pgfinders.com/download/index.html"
+  to = "https://www.habirove.com/download/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pgfinders.com/about.html"
+  to = "https://www.habirove.com/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pgfinders.com/privacy.html"
+  to = "https://www.habirove.com/privacy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.pgfinders.com/"
+  to = "https://www.habirove.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.pgfinders.com/index.html"
+  to = "https://www.habirove.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.pgfinders.com/download/"
+  to = "https://www.habirove.com/download/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.pgfinders.com/download/index.html"
+  to = "https://www.habirove.com/download/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.pgfinders.com/about.html"
+  to = "https://www.habirove.com/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.pgfinders.com/privacy.html"
+  to = "https://www.habirove.com/privacy.html"
+  status = 301
+  force = true
+
+# Canonical new hostname and duplicate HTML entry paths.
+[[redirects]]
+  from = "https://habirove.com/*"
+  to = "https://www.habirove.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.habirove.com/index.html"
+  to = "https://www.habirove.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.habirove.com/download/index.html"
+  to = "https://www.habirove.com/download/"
+  status = 301
+  force = true
