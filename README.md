@@ -1,4 +1,8 @@
-# Habirove marketing website
+# Habirove — Student Accommodation in Delhi
+
+**Official website:** [habirove.com](https://www.habirove.com/) · [Early access](https://www.habirove.com/#early-access) · [Housing guides](https://www.habirove.com/#housing-guides)
+
+Habirove, formerly PGFinders, is building a clearer way for students and young professionals to compare PG accommodation in Delhi. The new canonical website is `www.habirove.com`.
 
 A responsive static marketing site for Habirove (formerly PGFinders), using the forest-green / warm-ivory / muted-gold brand identity. It is intentionally separate from the Expo mobile app repository so marketing-site changes don't destabilize the app.
 
@@ -40,7 +44,7 @@ The public form posts URL-encoded data directly to Netlify Forms. The old standa
 
 ## Before production
 
-- Replace the sample accommodation photography with Habirove-owned photos or licensed images before a large public launch. Current imagery is loaded from Unsplash URLs and requires internet access.
+- Keep the homepage comparison concept clearly labelled; replace remaining illustrative social preview imagery with owned or licensed brand assets as appropriate.
 - Verify Netlify form capture in a deployed preview.
 - Add the production app link once the mobile/web app has a stable public URL; do not send users to an unfinished login flow.
 - Review the launch-stage `privacy.html` and confirm your data-retention process/contact channel with the team before collecting signups at scale. The page does not invent an email address or claim live listing verification.
@@ -48,8 +52,8 @@ The public form posts URL-encoded data directly to Netlify Forms. The old standa
 
 ## Suggested architecture
 
-- `pgfinders.com`: marketing, product story, FAQs, SEO, and early access
-- `app.pgfinders.com` (later): authenticated web experience, if/when you deploy one
+- `www.habirove.com`: marketing, product story, FAQs, SEO, and early access
+- `app.habirove.com` (proposed, later): authenticated web experience, if/when you deploy one
 - Mobile app: Expo application from `application_Pg_finders`
 
 This is a proposed split, not a claim that the subdomain or app is configured today.
