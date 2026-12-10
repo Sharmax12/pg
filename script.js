@@ -34,13 +34,12 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
 
-      const isLocalPreview = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
-      const configuredApiUrl = window.PGFINDERS_API_URL;
-      const apiUrl = configuredApiUrl ||
-        (isLocalPreview ? 'http://localhost:3000' : window.location.origin);
+      if (['localhost', '127.0.0.1', ''].includes(window.location.hostname)) {
+        formNote.textContent = 'Waitlist registration is available on the deployed website.';
+        return;
+      }
       const formData = new FormData(form);
       if (formData.get('bot-field')) return;
-      const email = formData.get('email');
 
       submitButton.disabled = true;
       submitButton.setAttribute('aria-busy', 'true');
@@ -49,15 +48,13 @@
       formNote.style.color = '';
 
       try {
-        const response = await fetch(`${apiUrl}/api/subscribe`, {
+        const response = await fetch('/', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email })
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
         });
-        const result = await response.json().catch(() => ({}));
-
         if (!response.ok) {
-          throw new Error(result.error || 'We could not complete your signup.');
+          throw new Error('We could not complete your signup. Please try again.');
         }
 
         window.location.href = '/thanks.html';

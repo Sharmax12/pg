@@ -6,8 +6,9 @@ A responsive static marketing site for Habirove (formerly PGFinders), using the 
 
 - `index.html` — homepage, value propositions, how-it-works, early-access form, and FAQs
 - `styles.css` — responsive layouts and brand styling
-- `script.js` — mobile navigation, current footer year, and waitlist API submission
-- `mail.js` — Express API that sends waitlist confirmation emails through SMTP
+- `script.js` — mobile navigation, current footer year, and Netlify Forms submission
+- `netlify/functions/on-waitlist.mjs` — verified submission event and Zoho SMTP confirmation
+- `mail.js` — legacy standalone Express API, not used by the production form
 - `thanks.html` — post-signup confirmation page
 - `privacy.html` — launch-stage privacy notice for early-access signups
 - `robots.txt` and `sitemap.xml` — basic discovery metadata
@@ -25,33 +26,17 @@ python3 -m http.server 8080
 
 Then visit `http://localhost:8080`.
 
-The waitlist form deliberately does not save data in local preview. This prevents accidentally implying that a signup was saved when no backend is attached.
-
-When `mail.js` is running locally on port `3000`, the waitlist form posts to
-`http://localhost:3000/api/subscribe` and redirects to `thanks.html` after the
-confirmation email is sent. If the API is deployed separately, define
-`window.PGFINDERS_API_URL` before loading `script.js`, for example:
-
-```html
-<script>
-  window.PGFINDERS_API_URL = 'https://api.example.com';
-</script>
-<script src="/script.js" defer></script>
-```
-
-The API URL should use HTTPS in production and must allow requests from the
-website's origin.
+The waitlist form is disabled in localhost JavaScript preview. Test capture in a deployed Netlify preview.
 
 ## Deploy with Netlify
 
-1. Create a new Netlify site or use the site currently serving `pgfinders.com`.
-2. Deploy this folder as the publish directory; no build command is required.
-3. In Netlify, open **Forms** and ensure form detection is enabled, then trigger a fresh deploy so Netlify scans the HTML form.
-4. Confirm a form named `pgfinders-waitlist` appears in the Forms panel.
-5. Submit a real test using an email you control and check that the entry appears in Netlify Forms before pointing the production domain at this build.
-6. Once verified, attach `pgfinders.com` to this site or replace the existing site's deployed files.
+1. Enable form detection in Netlify and deploy this repository again.
+2. Confirm the existing `pgfinders-waitlist` form appears in Forms. The legacy internal form name is deliberately retained to avoid splitting the existing submission history.
+3. Set Functions-scoped environment variables in the Netlify dashboard: SMTP_HOST (exact Zoho server from account settings), SMTP_PORT (465 or 587), SMTP_USER (authenticated mailbox), SMTP_PASS (app-specific password), EMAIL_FROM (authorized mailbox or sending alias).
+4. Redeploy and submit a test email you control. Check verified Forms submissions, the on-waitlist function log and inbox/spam separately.
+5. Netlify's verified form event sends the welcome email asynchronously. Capture is independent of SMTP success. A successful signup does not guarantee delivery; failed sends must be reviewed in function logs. Duplicate suppression and durable retry are not implemented. Monitor abuse and Zoho sending limits before wider launch.
 
-The form is configured using Netlify's native HTML form attributes. If your current hosting provider is not Netlify, do not expect the form to capture submissions until you connect an equivalent form endpoint.
+The public form posts URL-encoded data directly to Netlify Forms. The old standalone Express `mail.js` is retained for legacy/local use only, not used by the deployed form. Do not expose that endpoint publicly. No secrets belong in source control.
 
 ## Before production
 

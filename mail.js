@@ -10,9 +10,10 @@ app.use(cors()); // Allows your HTML frontend code to communicate with this app 
 
 
 const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: Number(process.env.SMTP_PORT || 465) === 465,
+    requireTLS: true,
     auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS
@@ -39,7 +40,7 @@ app.post('/api/subscribe', (req, res) => {
     // Design the custom transactional launch email parameters
     // Locate this block around line 25-30 of your server.js file
 const designTemplateOptions = {
-    from: '"Habirove" <aniruddhsharma669@gmail.com>',
+    from: { name: "Habirove", address: process.env.EMAIL_FROM || process.env.SMTP_USER },
     to: userTargetEmail,
     subject: "Welcome to Habirove — You're on the waitlist! 🎉",
 
@@ -121,7 +122,7 @@ const designTemplateOptions = {
 
             <strong>Aniruddh Sharma</strong><br>
             Founder, Habirove<br>
-            🌐 <a href="https://pgfinders.com" style="color:#22C55E; text-decoration:none;">pgfinders.com</a>
+            🌐 <a href="https://www.habirove.com" style="color:#22C55E; text-decoration:none;">www.habirove.com</a>
         </p>
 
         <hr style="
