@@ -8,6 +8,6 @@
   "scripts": {
     "design:install": "npx --yes impeccable@4.13.1 install --providers=codex --scope=project",
     "design:check": "npx --yes impeccable@4.13.1 detect index.html",
-    "design:check:live": "npx --yes impeccable@4.13.1 detect https://pgfinders.com"
+    "design:check:live": "npx --yes impeccable@4.13.1 detect https://www.habirove.com"
   }
 }
