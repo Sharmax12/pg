@@ -1,37 +1,41 @@
 (() => {
   const form = document.getElementById("budget-form");
   if (!form) return;
-  const fields = ["rent", "deposit", "food", "electricity", "laundry", "other"];
+  const extras = ["food","electricity","laundry","other"];
+  const fields = ["rent","deposit",...extras];
   const monthlyOutput = document.getElementById("monthly-total");
   const upfrontOutput = document.getElementById("upfront-total");
   const status = document.getElementById("budget-status");
-  const money = value => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(value / 100);
+  const money = cents => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2,minimumFractionDigits:0}).format(cents / 100);
   function read(key) {
     const input = document.getElementById("budget-" + key);
     const raw = input.value.trim();
-    if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) return null;
+    if (input.validity.badInput || !input.validity.valid) return {invalid:true};
+    if (!raw) return {blank:true};
+    if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) return {invalid:true};
     const value = Number(raw);
-    return Number.isFinite(value) && value >= 0 && value <= 10000000 ? Math.round(value * 100) : null;
+    return Number.isFinite(value) && value >= 0 && value <= 10000000 ? {cents:Math.round(value*100)} : {invalid:true};
   }
   function calculate() {
-    const values = Object.fromEntries(fields.map(key => [key, read(key)]));
-    const required = ["rent", "food", "electricity", "laundry", "other"];
-    const missing = required.filter(key => values[key] === null);
-    const monthly = missing.length ? null : required.reduce((sum, key) => sum + values[key], 0);
-    const upfront = monthly === null || values.deposit === null ? null : monthly + values.deposit;
-    monthlyOutput.textContent = monthly === null ? "Incomplete" : money(monthly);
-    upfrontOutput.textContent = upfront === null ? "Incomplete" : money(upfront);
-    status.textContent = missing.length
-      ? "Enter valid amounts for rent and all monthly extras (0–₹1 crore, up to two decimal places)."
-      : values.deposit === null
-        ? "Monthly estimate ready. Enter a valid deposit to estimate first-month costs."
-        : "Your estimate is ready. Confirm all charges with the property manager.";
+    const values = Object.fromEntries(fields.map(k=>[k,read(k)]));
+    const invalid = fields.some(k=>values[k].invalid);
+    if (invalid || values.rent.blank) {
+      monthlyOutput.textContent = upfrontOutput.textContent = "—";
+      status.textContent = invalid ? "Use valid non-negative amounts up to ₹1 crore, with at most two decimal places." : "Enter your base rent to start. Blank extras are not included in the estimate.";
+      return;
+    }
+    const missing = extras.filter(k=>values[k].blank);
+    const monthly = values.rent.cents + extras.reduce((sum,k)=>sum+(values[k].cents ?? 0),0);
+    monthlyOutput.textContent = money(monthly);
+    upfrontOutput.textContent = values.deposit.blank ? "—" : money(monthly+values.deposit.cents);
+    const notes = [];
+    if(missing.length) notes.push("Partial estimate: "+missing.length+" monthly "+(missing.length===1?"extra is":"extras are")+" unknown and excluded.");
+    if(values.deposit.blank) notes.push("Enter your deposit (0 if none) for first-month costs.");
+    if(!notes.length) notes.push("Estimate ready. Confirm all charges with the property manager.");
+    status.textContent = notes.join(" ");
   }
-  form.addEventListener("submit", event => { event.preventDefault(); calculate(); });
-  form.addEventListener("input", calculate);
-  form.addEventListener("reset", () => {
-    monthlyOutput.textContent = "Incomplete";
-    upfrontOutput.textContent = "Incomplete";
-    status.textContent = "Enter rent and all four monthly extras to calculate a total.";
-  });
+  form.addEventListener("submit",event=>{event.preventDefault();calculate();});
+  form.addEventListener("input",calculate);
+  form.addEventListener("reset",()=>{monthlyOutput.textContent=upfrontOutput.textContent="—";status.textContent="Enter your base rent to start. Blank extras are not included in the estimate.";});
+  calculate();
 })();
