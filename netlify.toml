@@ -88,13 +88,7 @@
   status = 301
   force = true
 
-# Canonical new hostname and duplicate HTML entry paths.
-[[redirects]]
-  from = "https://habirove.com/*"
-  to = "https://www.habirove.com/:splat"
-  status = 301
-  force = true
-
+# Canonical duplicate HTML entry paths. Configure www as primary domain in Netlify.
 [[redirects]]
   from = "https://www.habirove.com/index.html"
   to = "https://www.habirove.com/"
