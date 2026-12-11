@@ -158,3 +158,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(max-width:850px){.editorial-split{grid-template-columns:1fr;gap:24px}.guide-index a{padding:18px 0}.decision-list li{padding:16px 0}}
 @media(max-width:800px){.early-benefits{display:none}}
 @media(max-width:480px){.guide-index h3,.decision-list h3{font-size:18px}.guide-index p,.decision-list p{font-size:15px}.preview-table{font-size:12px}.waitlist-form .waitlist-label{margin-bottom:0}}
+
+[hidden] { display: none !important; }
+.hero-copy h1 em { color: #80591e; }
+.hero-actions .text-link, .primary-nav > a, .footer-links > a { min-height: 44px; display: inline-flex; align-items: center; }
+.hero .launch-note, .comparison-preview figcaption { color: #53645a; }
+@media (max-width: 700px) { .hero-copy h1 { letter-spacing: -.045em; } }

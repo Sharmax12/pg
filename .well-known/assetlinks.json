@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pgfinders.app",
+      "sha256_cert_fingerprints": [
+        "E0:85:78:69:60:B7:91:C7:EE:7E:F2:28:1E:75:6B:B9:4F:C5:CB:63:02:83:E5:C9:59:9E:D5:1C:81:E7:F7:BA"
+      ]
+    }
+  }
+]

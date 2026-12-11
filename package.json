@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@netlify/blobs": "^11.1.13",
     "cors": "^2.8.6",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
@@ -10,6 +11,7 @@
     "design:check": "npx --yes impeccable@4.13.1 detect index.html",
     "design:check:live": "npx --yes impeccable@4.13.1 detect https://www.habirove.com",
     "seo:check": "node scripts/seo-check.mjs",
-    "seo:indexnow": "node scripts/indexnow.mjs"
+    "seo:indexnow": "node scripts/indexnow.mjs",
+    "test": "node --test tests/*.test.mjs"
   }
 }

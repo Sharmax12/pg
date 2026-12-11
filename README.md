@@ -83,3 +83,9 @@ Restart Codex, approve the project's design hook in `/hooks` if you choose to en
 - Update genuine social profiles to link to the canonical domain. Do not create a Google Business Profile unless the business meets in-person eligibility requirements.
 
 References: [Google AI search guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Google Search Essentials](https://developers.google.com/search/docs/essentials), [OpenAI crawlers](https://developers.openai.com/api/docs/bots), [IndexNow protocol](https://www.indexnow.org/documentation), [Google Business Profile eligibility](https://support.google.com/business/answer/13763036).
+
+### Student housing and enquiries
+
+The first-party routes are `/housing/`, `/property/<id>` and `/enquire/`. They render in a Netlify Function and work without client JavaScript. Set function-scoped `HABIROVE_SUPABASE_URL` and `HABIROVE_SUPABASE_PUBLISHABLE_KEY` to the same public listing project used by the Android app. Retain anonymous row-level read policies for published listings. Use the publishable key only. When the feed is unconfigured the campus page accepts housing enquiries; a feed outage offers retry.
+
+Review housing, room and tiffin submissions in the site's **Blobs → student-enquiries** store under `requests/`. Each record includes the reply email, type, reference and received time. The team must review this inbox to reply. Tiffin requests measure building interest only. Retries of the same form preserve its receipt. No account or payment is required. Run `npm test` and `npm run seo:check` before deployment.
