@@ -34,8 +34,80 @@
     if(!notes.length) notes.push("Estimate ready. Confirm all charges with the property manager.");
     status.textContent = notes.join(" ");
   }
-  form.addEventListener("submit",event=>{event.preventDefault();calculate();});
-  form.addEventListener("input",calculate);
-  form.addEventListener("reset",()=>{monthlyOutput.textContent=upfrontOutput.textContent="—";status.textContent="Enter your base rent to start. Blank extras are not included in the estimate.";});
-  calculate();
+  const controls = document.getElementById("quote-controls");
+  const summary = document.getElementById("quote-summary");
+  const buttons = [...controls.querySelectorAll("button")];
+  const inputs = fields.map(key => document.getElementById("budget-" + key));
+  const emptyRoom = () => fields.map(() => "");
+  const storeKey = "habirove.pgQuotes.v1";
+  let rooms = [emptyRoom(), emptyRoom()];
+  let active = 0;
+  let comparing = false;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storeKey));
+    if (Array.isArray(saved?.rooms) && saved.rooms.length === 2 && saved.rooms.every(room =>
+      Array.isArray(room) && room.length === fields.length && room.every(value => typeof value === "string" && value.length <= 24))) {
+      rooms = saved.rooms;
+      comparing = saved.comparing === true;
+      active = comparing && saved.active === 1 ? 1 : 0;
+    }
+  } catch { /* Private browsing can disable storage. */ }
+
+  function remember() {
+    rooms[active] = inputs.map(input => input.value);
+    try { sessionStorage.setItem(storeKey, JSON.stringify({ rooms, active, comparing })); } catch { /* Keep the in-memory quotes. */ }
+  }
+  function quoteAmounts(room) {
+    const amounts = room.map(raw => {
+      if (raw === "") return null;
+      const value = Number(raw);
+      return /^\d+(?:\.\d{1,2})?$/.test(raw) && value <= 10000000 ? Math.round(value * 100) : NaN;
+    });
+    if (amounts.some(Number.isNaN)) return ["Check amounts", "Check amounts", "—"];
+    if (amounts[0] === null) return ["Add rent", "Add rent", "—"];
+    const unknown = amounts.slice(2).filter(value => value === null).length;
+    const monthly = amounts[0] + amounts.slice(2).reduce((sum, value) => sum + (value ?? 0), 0);
+    const show = total => money(total) + (unknown ? " so far" : "");
+    return [show(monthly), amounts[1] === null ? "Deposit unknown" : show(monthly + amounts[1]), unknown ? String(unknown) : "All entered"];
+  }
+  function showQuotes() {
+    summary.hidden = !comparing;
+    buttons[1].textContent = comparing ? "Room B" : "Add Room B";
+    buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === active)));
+    if (!comparing) return;
+    const totals = rooms.map(quoteAmounts);
+    const body = summary.querySelector("tbody");
+    body.replaceChildren();
+    ["Monthly", "First month + deposit", "Unknown extras"].forEach((label, index) => {
+      const row = body.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = label;
+      row.append(heading);
+      for (const values of totals) row.insertCell().textContent = values[index];
+    });
+  }
+  function displayRoom() {
+    inputs.forEach((input, index) => { input.value = rooms[active][index]; });
+    calculate();
+    showQuotes();
+  }
+  controls.hidden = false;
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    remember();
+    active = index;
+    if (index === 1) comparing = true;
+    displayRoom();
+    remember();
+    inputs[0].focus();
+  }));
+  form.addEventListener("submit", event => { event.preventDefault(); calculate(); remember(); showQuotes(); });
+  form.addEventListener("input", () => { calculate(); remember(); showQuotes(); });
+  form.addEventListener("reset", event => {
+    event.preventDefault();
+    rooms[active] = emptyRoom();
+    displayRoom();
+    remember();
+  });
+  displayRoom();
 })();

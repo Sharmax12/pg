@@ -164,3 +164,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero-actions .text-link, .primary-nav > a, .footer-links > a { min-height: 44px; display: inline-flex; align-items: center; }
 .hero .launch-note, .comparison-preview figcaption { color: #53645a; }
 @media (max-width: 700px) { .hero-copy h1 { letter-spacing: -.045em; } }
+
+.quote-switch { display: flex; gap: 8px; margin-bottom: 20px; }
+.quote-switch button { min-height: 46px; padding: 8px 16px; border: 1px solid #777e70; border-radius: 5px; color: #173d32; background: transparent; cursor: pointer; }
+.quote-switch button[aria-pressed=true] { background: #173d32; border-color: #173d32; color: white; font-weight: 700; }
+#quote-summary { margin-top: 24px; border-top: 1px solid #c9c7b9; }
+#quote-summary table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+#quote-summary th, #quote-summary td { padding: 10px 3px; border-bottom: 1px solid #d3cdbc; text-align: left; overflow-wrap: anywhere; }
