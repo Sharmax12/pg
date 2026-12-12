@@ -5,7 +5,7 @@
   const main = document.querySelector("#main");
   const value = name => form.elements.namedItem(name)?.value || "";
   const key = "habirove.enquiry." + value("kind") + "." + value("listing");
-  const fields = ["email", "place", "note", "token"];
+  const fields = ["email", "place", "note", "token", "dinners", "window", "move", "ceiling"];
   const maxAge = 30 * 60 * 1000;
   const feedback = form.querySelector(".draft-state");
   const submit = form.querySelector('button[type="submit"]');
@@ -14,9 +14,11 @@
     try { sessionStorage.removeItem(key); } catch { /* Tab storage is optional. */ }
   }
   function saveDraft() {
+    if (value("kind") === "deletion") return;
     const draft = Object.fromEntries(fields.map(name => [name, value(name)]));
     try { sessionStorage.setItem(key, JSON.stringify({ draft, expires: Date.now() + maxAge })); } catch { /* Form still works. */ }
   }
+  if (value("kind") === "deletion") forget();
   try {
     const entry = JSON.parse(sessionStorage.getItem(key) || "null");
     if (entry && entry.expires > Date.now() && form.dataset.returned !== "true") {

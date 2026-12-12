@@ -171,3 +171,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 #quote-summary { margin-top: 24px; border-top: 1px solid #c9c7b9; }
 #quote-summary table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 #quote-summary th, #quote-summary td { padding: 10px 3px; border-bottom: 1px solid #d3cdbc; text-align: left; overflow-wrap: anywhere; }
+
+/* Unknown costs and the action following a comparison stay grouped with the quote. */
+.budget-field input::placeholder { color: #58665d; opacity: 1; }
+.budget-result strong { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#quote-decision, .quote-next p { font-size: 1rem; color: #173d32; margin: 14px 0 0; line-height: 1.5; }
+#quote-decision { font-weight: 650; }
+.quote-next { margin-top: 20px; border-top: 1px solid #c9c7b9; padding-top: 12px; }
+.quote-next a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: #173d32; }
+#quote-summary table { table-layout: fixed; }
+.budget-actions { flex-wrap: wrap; }

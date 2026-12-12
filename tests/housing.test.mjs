@@ -75,3 +75,49 @@ test("invalid fields and store outages preserve the form without a false receipt
   const body = await res.text();
   assert.equal(res.status, 503); assert.match(body, /value="Dwarka"/); assert.ok(body.includes(data.token)); assert.doesNotMatch(body, /Your housing enquiry is in/);
 });
+test("a building request can record non-binding preferences against a public room", async () => {
+  const form = await handle(request("/enquire/?kind=tiffin&listing=room-7"));
+  const html = await form.text();
+  assert.match(html, /Room reference · room-7/);
+  assert.match(html, /5 dinners/);
+  const db = memoryStore(), token = randomUUID();
+  const payload = {token, email:"test@example.test", kind:"tiffin", listing:"room-7", place:"Example, Kakrola", dinners:"3", window:"late", ceiling:"under8"};
+  const res = await handle(submit(payload), {store:()=>db});
+  assert.equal(res.status, 201);
+  const saved = db.values.get("requests/"+token);
+  assert.equal(saved.dinners, "3"); assert.equal(saved.window, "late");
+  assert.equal(saved.listing, "room-7"); assert.equal(saved.ceiling, undefined);
+  assert.match(await res.text(), /No dinner has been booked/);
+  const bad = await handle(submit({...payload,dinners:"7"}),{store:()=>db});
+  assert.equal(bad.status,422);
+  assert.match(await bad.text(), /value="late" selected/);
+});
+test("owner requests have their own receipts and housing capture keeps the ceiling separate", async () => {
+  const db = memoryStore();
+  for (const kind of ["owner","housing"]) {
+    const token = randomUUID();
+    const res = await handle(submit({kind, token, email:"a@example.test", place:"Dwarka", move:"soon", ceiling:"8to10", dinners:"5"}), {store:()=>db});
+    const record = db.values.get("requests/"+token);
+    assert.equal(res.status,201);assert.equal(record.kind,kind);
+    assert.equal(record.move, kind==="housing" ? "soon" : undefined);
+    assert.equal(record.ceiling, kind==="housing" ? "8to10" : undefined);
+    assert.equal(record.dinners,undefined);
+    if (kind==="owner") assert.match(await res.text(), /No listing has been created/);
+  }
+});
+test("support and deletion need no app, disclose scope and require explicit confirmation",async()=>{
+  const support=await handle(request("/support/"));
+  assert.match(await support.text(), /delete-account/);
+  const start=await handle(request("/delete-account/"));
+  assert.match(await start.text(),/permanently delete/);
+  const db=memoryStore();
+  const token=randomUUID(), details={token,kind:"deletion",email:"sample@example.test",note:"do not save this",place:"discard this"};
+  const opts={store:()=>db};
+  assert.equal((await handle(submit(details),opts)).status,422);
+  assert.equal(db.values.size,0);
+  const result=await handle(submit({...details,confirm:"delete"}),opts);
+  assert.equal(result.status,201);
+  assert.match(await result.text(), /verify your email/);
+  const record=db.values.get("deletion-requests/"+token);
+  assert.equal(record.note,"");assert.equal(record.place,"");
+});

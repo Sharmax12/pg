@@ -1,7 +1,9 @@
 import {readFileSync, existsSync} from "node:fs";
 import assert from "node:assert/strict";
-import { campusPage } from "../lib/housing-pages.mjs";
+import { campusPage, supportPage, enquiryPage } from "../lib/housing-pages.mjs";
 const dynamicCampus = campusPage({ state: "unconfigured" }, { budget: "", room: "", page: 1 });
+const functionRoutes = new Map([["housing/",dynamicCampus],["support/",supportPage()],["delete-account/",enquiryPage({kind:"deletion"})]]);
+for(const [route, html] of functionRoutes) assert(html.includes("<h1>"), "Missing heading on "+route);
 const origin = "https://www.habirove.com";
 const read = p => readFileSync(p, "utf8");
 const sitemap = read("sitemap.xml");
@@ -24,7 +26,7 @@ for (const value of urls) {
  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
  for(const m of html.matchAll(/href="(\/[^"#?]*)(?:#[^"]*)?"/g)){
   const p=m[1].slice(1); if (!p) continue;
-  assert(p === "housing/" || existsSync(p.endsWith("/")?p+"index.html":p),"Missing local link: "+p+" in "+path);
+  assert(functionRoutes.has(p) || existsSync(p.endsWith("/")?p+"index.html":p),"Missing local link: "+p+" in "+path);
  }
  console.log("PASS",value);
 }

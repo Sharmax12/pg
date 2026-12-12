@@ -2,6 +2,7 @@
   const form = document.getElementById("budget-form");
   if (!form) return;
   const extras = ["food","electricity","laundry","other"];
+  const labels = ["food", "electricity", "laundry", "travel and other costs"];
   const fields = ["rent","deposit",...extras];
   const monthlyOutput = document.getElementById("monthly-total");
   const upfrontOutput = document.getElementById("upfront-total");
@@ -19,6 +20,7 @@
   function calculate() {
     const values = Object.fromEntries(fields.map(k=>[k,read(k)]));
     const invalid = fields.some(k=>values[k].invalid);
+    document.getElementById("quote-next").hidden = invalid || values.rent.blank;
     if (invalid || values.rent.blank) {
       monthlyOutput.textContent = upfrontOutput.textContent = "—";
       status.textContent = invalid ? "Use valid non-negative amounts up to ₹1 crore, with at most two decimal places." : "Enter your base rent to start. Blank extras are not included in the estimate.";
@@ -26,10 +28,11 @@
     }
     const missing = extras.filter(k=>values[k].blank);
     const monthly = values.rent.cents + extras.reduce((sum,k)=>sum+(values[k].cents ?? 0),0);
-    monthlyOutput.textContent = money(monthly);
-    upfrontOutput.textContent = values.deposit.blank ? "—" : money(monthly+values.deposit.cents);
+    const qualifier = missing.length ? " so far" : "";
+    monthlyOutput.textContent = money(monthly) + qualifier;
+    upfrontOutput.textContent = values.deposit.blank ? "—" : money(monthly+values.deposit.cents) + qualifier;
     const notes = [];
-    if(missing.length) notes.push("Partial estimate: "+missing.length+" monthly "+(missing.length===1?"extra is":"extras are")+" unknown and excluded.");
+    if(missing.length) notes.push("Still to check — " + missing.map(key => labels[extras.indexOf(key)]).join(", ") + ".");
     if(values.deposit.blank) notes.push("Enter your deposit (0 if none) for first-month costs.");
     if(!notes.length) notes.push("Estimate ready. Confirm all charges with the property manager.");
     status.textContent = notes.join(" ");
@@ -65,10 +68,16 @@
     });
     if (amounts.some(Number.isNaN)) return ["Check amounts", "Check amounts", "—"];
     if (amounts[0] === null) return ["Add rent", "Add rent", "—"];
-    const unknown = amounts.slice(2).filter(value => value === null).length;
+    const missing = labels.filter((_, i) => amounts[i + 2] === null);
+    const unknown = missing.length;
     const monthly = amounts[0] + amounts.slice(2).reduce((sum, value) => sum + (value ?? 0), 0);
     const show = total => money(total) + (unknown ? " so far" : "");
-    return [show(monthly), amounts[1] === null ? "Deposit unknown" : show(monthly + amounts[1]), unknown ? String(unknown) : "All entered"];
+    const row = [show(monthly), amounts[1] === null ? "Deposit unknown" : show(monthly + amounts[1]), missing.join(", ") || "All entered"];
+    if (!unknown) {
+      row.monthly = monthly;
+      if (amounts[1] !== null) row.first = monthly + amounts[1];
+    }
+    return row;
   }
   function showQuotes() {
     summary.hidden = !comparing;
@@ -76,9 +85,19 @@
     buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === active)));
     if (!comparing) return;
     const totals = rooms.map(quoteAmounts);
+    const difference = (key, period) => {
+      const delta = totals[0][key] - totals[1][key];
+      if (!Number.isFinite(delta)) return "";
+      return delta === 0 ? "Both rooms cost the same " + period + "." :
+        "Room " + (delta < 0 ? "A" : "B") + " costs " + money(Math.abs(delta)) + " less " + period + ".";
+    };
+    const monthly = difference("monthly", "per month");
+    document.getElementById("quote-decision").textContent = monthly
+      ? monthly + " " + (difference("first", "in the first month including deposit") || "Check both deposits to compare the first month.")
+      : "Complete both quotes before comparing costs. Enter 0 only for costs included or waived.";
     const body = summary.querySelector("tbody");
     body.replaceChildren();
-    ["Monthly", "First month + deposit", "Unknown extras"].forEach((label, index) => {
+    ["Monthly", "First month + deposit", "Still to check"].forEach((label, index) => {
       const row = body.insertRow();
       const heading = document.createElement("th");
       heading.scope = "row";
@@ -101,7 +120,14 @@
     remember();
     inputs[0].focus();
   }));
-  form.addEventListener("submit", event => { event.preventDefault(); calculate(); remember(); showQuotes(); });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate(); remember(); showQuotes();
+    const result = comparing ? summary : monthlyOutput.closest(".budget-result");
+    result.tabIndex = -1;
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: "center" });
+  });
   form.addEventListener("input", () => { calculate(); remember(); showQuotes(); });
   form.addEventListener("reset", event => {
     event.preventDefault();

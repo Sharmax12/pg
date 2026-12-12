@@ -1,9 +1,9 @@
 import { getStore } from "@netlify/blobs";
 import { randomUUID } from "node:crypto";
 import { getRooms, filtersFrom, validId, enquiryKinds, validateEnquiry, recordEnquiry } from "../../lib/housing.mjs";
-import { campusPage, compareRooms, propertyPage, enquiryPage, receiptPage } from "../../lib/housing-pages.mjs";
+import { campusPage, compareRooms, propertyPage, enquiryPage, receiptPage, supportPage } from "../../lib/housing-pages.mjs";
 
-export const config = { path: ["/housing", "/housing/", "/property/:id", "/enquire", "/enquire/"] };
+export const config = { path: ["/housing", "/housing/", "/property/:id", "/enquire", "/enquire/", "/delete-account", "/delete-account/", "/support", "/support/"] };
 const html = (body, status = 200) => new Response(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
 
 export async function handle(request, { rooms = getRooms, store = () => getStore({ name: "student-enquiries", consistency: "strong" }) } = {}) {
@@ -12,6 +12,8 @@ export async function handle(request, { rooms = getRooms, store = () => getStore
   if (!["GET", "HEAD", "POST"].includes(request.method) || (request.method === "POST" && path !== "/enquire")) {
     return new Response(null, { status: 405, headers: { Allow: path === "/enquire" ? "GET, HEAD, POST" : "GET, HEAD" } });
   }
+  if (path === "/support") return html(supportPage());
+  if (path === "/delete-account") return html(enquiryPage({kind:"deletion"}));
   if (path === "/housing") {
     const filters = filtersFrom(url.searchParams);
     const selected = [...new Set(url.searchParams.getAll("compare").filter(validId))];
