@@ -109,5 +109,10 @@
     displayRoom();
     remember();
   });
+  // The form is usable while the deferred script downloads. Preserve values
+  // entered or autofilled during that interval when restoring the active quote.
+  inputs.forEach((input, index) => {
+    if (input.value !== "") rooms[active][index] = input.value;
+  });
   displayRoom();
 })();
