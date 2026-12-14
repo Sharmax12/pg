@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { getRooms } from "../lib/housing.mjs";
+import { filtersFrom, getRooms } from "../lib/housing.mjs";
+import { termsFor } from "../lib/delhi.mjs";
 import { handle } from "../netlify/functions/housing.mjs";
 
 const origin = "https://www.habirove.com";
@@ -19,16 +20,25 @@ function memoryStore() {
     return { modified: true };
   } };
 }
-test("campus feed is scoped, filters are inclusive and page 2 is stable", async () => {
-  const feed = await getRooms({ filters: { budget: "8000", room: "shared_room", page: 2 } }, { HABIROVE_SUPABASE_URL: "https://example.test", HABIROVE_SUPABASE_PUBLISHABLE_KEY: "fixture" }, async url => {
+test("Delhi feed covers the supported districts, searches localities and keeps page 2 stable", async () => {
+  const feed = await getRooms({ filters: { budget: "8000", room: "shared_room", locality: "Karol Bagh", page: 2 } }, { HABIROVE_SUPABASE_URL: "https://example.test", HABIROVE_SUPABASE_PUBLISHABLE_KEY: "fixture" }, async url => {
     assert.equal(url.searchParams.get("is_sold"), "eq.false");
     assert.deepEqual(url.searchParams.getAll("monthly_rent"), ["not.is.null", "lte.8000"]);
-    assert.match(url.searchParams.get("or"), /kakrola/);
+    assert.match(url.searchParams.get("city"), /North West Delhi/);
+    assert.match(url.searchParams.get("city"), /Shahdara/);
+    assert.match(url.searchParams.get("or"), /Karol Bagh/);
+    assert.ok(url.searchParams.get("or").includes("address.ilike"));
     assert.equal(url.searchParams.get("offset"), "12");
     assert.equal(url.searchParams.get("order"), "monthly_rent.asc,id.asc");
     return Response.json(Array(13).fill(room));
   });
   assert.equal(feed.rooms.length, 12); assert.equal(feed.more, true);
+});
+test("Delhi locality shortcuts match campus names and common spelling variants", () => {
+  assert.deepEqual(termsFor("NSUT"), ["Dwarka", "Kakrola", "NSUT Dwarka"]);
+  assert.deepEqual(termsFor("Mukherjee Nagar"), ["Mukherjee Nagar", "Mukherji Nagar", "Mukherjee Ngr"]);
+  const filters = filtersFrom(new URLSearchParams("locality=Karol%20Bagh%21"));
+  assert.equal(filters.locality, "Karol Bagh");
 });
 test("unconfigured, empty, lost connection and withdrawn rooms have distinct recoveries", async () => {
   for (const [state, match, status] of [["unconfigured", /public room list/, 200], ["ready", /No rooms match/, 200], ["offline", /Retry rooms/, 503]]) {
@@ -74,4 +84,9 @@ test("invalid fields and store outages preserve the form without a false receipt
   const res = await handle(submit({ ...data, email: "student@example.test" }), { store: () => { throw Error("test outage"); } });
   const body = await res.text();
   assert.equal(res.status, 503); assert.match(body, /value="Dwarka"/); assert.ok(body.includes(data.token)); assert.doesNotMatch(body, /Your housing enquiry is in/);
+});
+
+test("a Delhi locality can carry through to the housing enquiry form", async () => {
+  const form = await handle(request("/enquire/?kind=housing&place=Karol%20Bagh"));
+  assert.match(await form.text(), /name="place" value="Karol Bagh"/);
 });
