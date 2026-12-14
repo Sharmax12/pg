@@ -34,7 +34,7 @@ export async function handle(request, { rooms = getRooms, store = () => getStore
     let kind = url.searchParams.get("kind");
     const listing = url.searchParams.get("listing");
     if (!enquiryKinds.includes(kind) || (kind === "listing" && !validId(listing))) kind = "housing";
-    return html(enquiryPage({ kind, listing }));
+    return html(enquiryPage({ kind, listing, place: (url.searchParams.get("place") || "").trim().slice(0, 120) }));
   }
   if (request.headers.get("origin") && request.headers.get("origin") !== url.origin) return new Response(null, { status: 403 });
   if (!request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded")) return new Response(null, { status: 415 });
