@@ -27,7 +27,7 @@ test("Delhi feed covers the supported districts, searches localities and keeps p
     assert.match(url.searchParams.get("city"), /North West Delhi/);
     assert.match(url.searchParams.get("city"), /Shahdara/);
     assert.match(url.searchParams.get("or"), /Karol Bagh/);
-    assert.match(url.searchParams.get("or"), /address\\.ilike/);
+    assert.ok(url.searchParams.get("or").includes("address.ilike"));
     assert.equal(url.searchParams.get("offset"), "12");
     assert.equal(url.searchParams.get("order"), "monthly_rent.asc,id.asc");
     return Response.json(Array(13).fill(room));
