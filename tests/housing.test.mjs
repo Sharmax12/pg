@@ -85,3 +85,8 @@ test("invalid fields and store outages preserve the form without a false receipt
   const body = await res.text();
   assert.equal(res.status, 503); assert.match(body, /value="Dwarka"/); assert.ok(body.includes(data.token)); assert.doesNotMatch(body, /Your housing enquiry is in/);
 });
+
+test("a Delhi locality can carry through to the housing enquiry form", async () => {
+  const form = await handle(request("/enquire/?kind=housing&place=Karol%20Bagh"));
+  assert.match(await form.text(), /name="place" value="Karol Bagh"/);
+});
