@@ -7,7 +7,7 @@ Forest green (#173d32), warm ivory (#fbf9f4), muted gold (#c99a45), dark gold fo
 Manrope for headings and DM Sans for body text; restrained Georgia italic accent. Use readable 16px body copy, balanced headlines, visible focus and clear contrast. Gold is a brand accent, not low-contrast small text.
 
 ## Layout
-One dominant action per surface. Lead with a concrete resident benefit and one honest illustrative room photo. Prefer editorial sections and dividers to repeating cards, ornamental badges or floating overlays. Keep controls comfortably tappable, and switch two-column content to a single column on phones.
+One dominant action per surface. The homepage leads with Delhi-wide PG discovery; the housing route supports locality or campus search, budget and room-type filters. Keep the result address visible and state that suggestions are search terms, not inventory promises. Prefer editorial sections and dividers to repeating cards, ornamental badges or floating overlays. Keep controls comfortably tappable, and switch two-column content to a single column on phones.
 
 ## Accessibility and behavior
-Use native semantics, visible keyboard focus, Escape to dismiss mobile navigation, reduced-motion support, explicit calculator states and persistent privacy notice. Maintain the existing form, download and calculator contracts. Do not introduce production live overlays, trackers or additional runtime libraries.
+Use native semantics, visible keyboard focus, Escape to dismiss mobile navigation, reduced-motion support, readable calculator states and persistent privacy notice. Locality search uses a plain text field with suggestions and must work by keyboard as well as touch. Maintain the existing form, download and calculator contracts. Do not introduce production live overlays, trackers or additional runtime libraries.
