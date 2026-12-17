@@ -746,3 +746,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   .guide-index a > span { transition: none; }
   .hero-interior:hover .hero-interior-image { transform: none; }
 }
+.hero-interior-figure { margin: 0; min-width: 0; }
+.hero-interior-figure figcaption {
+  margin: 12px 2px 0;
+  color: #53645a;
+  font-size: 12px;
+  line-height: 1.55;
+}
