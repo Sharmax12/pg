@@ -791,3 +791,117 @@ input, textarea { caret-color: var(--green); }
   .hero-search-note { font-size: 12.5px; }
   .compare-pillar-list p { font-size: 12px; }
 }
+
+
+/* Full-bleed photographic homepage hero, sourced from the supplied Habirove HTML. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 76svh, 820px);
+  padding-block: clamp(64px, 8vw, 104px) clamp(72px, 8vw, 100px);
+  background-color: #172a22;
+  background-image:
+    linear-gradient(90deg, rgba(13, 28, 22, .86) 0%, rgba(13, 28, 22, .69) 46%, rgba(13, 28, 22, .34) 100%),
+    linear-gradient(0deg, rgba(13, 28, 22, .42) 0%, rgba(13, 28, 22, .05) 48%, rgba(13, 28, 22, .18) 100%),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85");
+  background-size: cover;
+  background-position: center 52%;
+  background-repeat: no-repeat;
+}
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+}
+.hero-copy {
+  max-width: 780px;
+  padding-block: 8px 24px;
+}
+.hero h1 {
+  max-width: 12ch;
+  color: #fffdf8;
+  font-size: clamp(48px, 6.2vw, 78px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.hero h1 em { color: #e6c37b; }
+.hero-lede {
+  max-width: 52ch;
+  color: rgba(255, 253, 248, .9);
+}
+.hero-search {
+  max-width: 690px;
+  padding: 17px 18px 15px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 12px;
+  background: rgba(251, 249, 244, .97);
+  box-shadow: 0 16px 42px rgba(8, 22, 16, .22);
+}
+.hero-search > label { color: #162d26; }
+.hero-search-row input {
+  border-color: #89978f;
+  background: #fffdf8;
+  color: #162d26;
+}
+.hero-search-note {
+  max-width: 64ch;
+  color: #46564d;
+}
+.hero-quick-search > span { color: #fffdf8; }
+.hero-quick-search a {
+  color: #fffdf8;
+  text-decoration-color: rgba(255,255,255,.62);
+}
+.hero-quick-search a:hover { text-decoration-color: #fffdf8; }
+.hero-secondary .text-link { color: #fffdf8; }
+.hero .launch-note { color: rgba(255,253,248,.88); }
+.hero-background-caption {
+  position: absolute;
+  z-index: 2;
+  right: max(24px, calc((100vw - 1160px) / 2));
+  bottom: 16px;
+  max-width: min(420px, calc(100% - 48px));
+  margin: 0;
+  color: rgba(255,253,248,.82);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+  text-shadow: 0 1px 8px rgba(0,0,0,.45);
+}
+@media (max-width: 800px) {
+  .hero {
+    min-height: 680px;
+    padding-block: 52px 78px;
+    background-position: 58% center;
+    background-image:
+      linear-gradient(90deg, rgba(13,28,22,.82), rgba(13,28,22,.55)),
+      linear-gradient(0deg, rgba(13,28,22,.46), rgba(13,28,22,.12)),
+      url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85");
+  }
+  .hero-grid { grid-template-columns: minmax(0,1fr); }
+  .hero-copy { max-width: 680px; }
+  .hero-background-caption {
+    right: 18px;
+    bottom: 12px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 520px) {
+  .hero {
+    min-height: 700px;
+    padding-block: 38px 82px;
+    background-position: 62% center;
+  }
+  .hero h1 { max-width: 11ch; font-size: clamp(40px, 10vw, 49px); }
+  .hero-search { padding: 14px; }
+  .hero-background-caption { right: 15px; max-width: calc(100% - 30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero { background-attachment: scroll; }
+}
