@@ -55,14 +55,14 @@ test("public room comparison escapes titles, distinguishes unknown meals and pre
   const res = await handle(request("/housing/?compare=sample&compare=second"), { rooms });
   const body = await res.text();
   assert.match(body, /scope="row">Rent \+ deposit/); assert.match(body, /₹16,000/);
-  assert.match(body, /Sample &lt;Room&gt;/); assert.match(body, /Ask the manager/);
+  assert.match(body, /Sample &lt;Room&gt;/); assert.match(body, /Ask the manager/); assert.match(body, /Room details are owner-reported/);
   assert.match(body, /value="sample" checked/);
   const single = await handle(request("/housing/?compare=sample"), { rooms });
   assert.match(await single.text(), /Choose two or three rooms, then select Compare again/);
 });
 test("active listing and guest request carry the same room reference", async () => {
   const res = await handle(request("/property/sample"), { rooms: async () => ({ state: "ready", rooms: [room] }) });
-  assert.match(await res.text(), /kind=listing&amp;listing=sample/);
+  const detail = await res.text(); assert.match(detail, /kind=listing&amp;listing=sample/); assert.match(detail, /Owner-reported details/);
   const form = await handle(request("/enquire/?kind=listing&listing=sample"));
   assert.match(await form.text(), /name="listing" value="sample"/);
 });
