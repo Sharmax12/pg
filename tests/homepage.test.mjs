@@ -51,3 +51,11 @@ test("homepage explains the four practical factors behind a useful PG comparison
   assert.match(homepage, /Everyday costs/);
   assert.match(homepage, /Living context/);
 });
+
+test("homepage uses the supplied architectural photo as its full-bleed hero background", () => {
+  const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(styles, /photo-1600585154340-be6161a56a0c/);
+  assert.match(styles, /background-image:[\\s\\S]*url\("https:\/\/images\.unsplash\.com\/photo-1600585154340-be6161a56a0c/);
+  assert.match(homepage, /hero-background-caption/);
+  assert.doesNotMatch(homepage, /class="hero-visual"/);
+});
