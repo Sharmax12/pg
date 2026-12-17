@@ -36,7 +36,7 @@ test("homepage keeps the housing route, budget calculator and waitlist contract"
 test("homepage uses a locally hosted, optimised concept interior image", () => {
   assert.match(homepage, /\/assets\/habirove-room-interior\.webp/);
   assert.match(homepage, /fetchpriority="high"/);
-  assert.match(homepage, /width="1200"\s+height="800"/);
+  assert.match(homepage, /width="480"\s+height="320"/);
   assert.match(homepage, /Concept photography for visual context only/);
   assert.match(homepage, /not a live Habirove property listing/);
   assert.doesNotMatch(homepage, /images\.unsplash\.com/);
