@@ -20,10 +20,12 @@ test("homepage offers one-tap starting points for common campus areas", () => {
   assert.match(homepage, /\/housing\/\?locality=Karol%20Bagh/);
 });
 
-test("homepage comparison preview is explicitly illustrative, not live inventory", () => {
-  assert.match(homepage, /Illustrative worksheet/);
-  assert.match(homepage, /Illustrative comparison layout, not live listing data/);
-  assert.doesNotMatch(homepage, /verified rooms|verified PGs|guaranteed availability/i);
+test("homepage discloses owner-reported details and gives residents a safe next step", () => {
+  assert.match(homepage, /aria-describedby="hero-search-note"/);
+  assert.match(homepage, /Suggestions are not availability promises/);
+  assert.match(homepage, /Listing details are owner-reported/);
+  assert.match(homepage, /Are listing details independently verified\?/);
+  assert.match(homepage, /does not certify a property’s safety or guarantee a room/);
 });
 
 test("homepage keeps the housing route, budget calculator and waitlist contract", () => {
