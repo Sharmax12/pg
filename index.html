@@ -92,7 +92,7 @@
           <form class="hero-search" action="/housing/" method="get">
             <label for="hero-locality">Where do you want to stay?</label>
             <div class="hero-search-row">
-              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Try NSUT Dwarka, North Campus or Karol Bagh">
+              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Try NSUT Dwarka, North Campus or Karol Bagh" aria-describedby="hero-search-note">
               <datalist id="hero-locality-suggestions">
                 <option value="Dwarka"></option><option value="NSUT Dwarka"></option><option value="NSUT East"></option><option value="NSUT West"></option><option value="DTU"></option><option value="IPU Dwarka"></option>
                 <option value="IIT Delhi"></option><option value="North Campus"></option><option value="South Campus"></option>
@@ -102,7 +102,7 @@
               </datalist>
               <button class="button button-primary" type="submit">Search PGs <span aria-hidden="true">→</span></button>
             </div>
-            <p class="hero-search-note">Search published rooms by locality or campus. Suggestions are search terms, not a promise of availability.</p>
+            <p class="hero-search-note" id="hero-search-note">Search published rooms by locality or campus. Suggestions are not availability promises. Listing details are owner-reported; confirm current availability, rent and written terms with the owner or manager before paying.</p>
           </form>
           <nav class="hero-quick-search" aria-label="Popular starting points">
             <span>Popular starting points</span>
@@ -225,6 +225,7 @@
           <details><summary>What is Habirove? <span>+</span></summary><p>Habirove is a technology-enabled accommodation discovery platform being built to help students and young professionals compare PGs and shared stays with greater clarity.</p></details>
           <details><summary>Where will Habirove launch first? <span>+</span></summary><p>We’re starting with Delhi and intend to grow as we learn what residents need from the accommodation search experience.</p></details>
           <details><summary>Can I browse live listings today? <span>+</span></summary><p>Visit <a href="/housing/">Delhi housing</a> to search published room details by locality or campus. Some areas may not have listings yet; send an enquiry with your preferred locality and budget. The <a href="/download/">Android preview</a> is optional.</p></details>
+          <details><summary>Are listing details independently verified? <span>+</span></summary><p>Rent, amenities and availability are owner-reported and can change. Habirove does not certify a property’s safety or guarantee a room. Visit the property and confirm current charges, written terms and applicable safety documents directly with the owner or manager before paying.</p></details>
           <details><summary>Does joining the list cost anything? <span>+</span></summary><p>No. Joining the early-access list is free. It simply lets us contact you with relevant launch updates.</p></details>
         </div>
       </div>

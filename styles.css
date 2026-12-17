@@ -753,3 +753,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   font-size: 12px;
   line-height: 1.55;
 }
+
+
+/* Editorial refinement: clearer disclosure, ruled content, and dependable controls. */
+::selection { background: var(--green); color: var(--white); }
+input, textarea { caret-color: var(--green); }
+.primary-nav > a:not(.nav-cta) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.menu-toggle {
+  min-width: 48px;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.hero-search-note {
+  max-width: 60ch;
+  color: #46564d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.hero-secondary .text-link,
+.hero-quick-search a {
+  min-height: 44px;
+}
+.compare-pillar-list article { padding-block: 8px; }
+.compare-pillar-list p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.budget-panel,
+.early-card {
+  box-shadow: none;
+}
+@media (max-width: 520px) {
+  .hero-search-note { font-size: 12.5px; }
+  .compare-pillar-list p { font-size: 12px; }
+}
