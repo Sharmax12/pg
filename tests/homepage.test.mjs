@@ -32,3 +32,20 @@ test("homepage keeps the housing route, budget calculator and waitlist contract"
   assert.match(homepage, /name="pgfinders-waitlist"/);
   assert.match(homepage, /form-name" value="pgfinders-waitlist"/);
 });
+
+test("homepage uses a locally hosted, optimised concept interior image", () => {
+  assert.match(homepage, /\/assets\/habirove-room-interior\.webp/);
+  assert.match(homepage, /fetchpriority="high"/);
+  assert.match(homepage, /width="480"\s+height="320"/);
+  assert.match(homepage, /Concept photography for visual context only/);
+  assert.match(homepage, /not a live Habirove property listing/);
+  assert.doesNotMatch(homepage, /images\.unsplash\.com/);
+});
+
+test("homepage explains the four practical factors behind a useful PG comparison", () => {
+  assert.match(homepage, /The details make the difference/);
+  assert.match(homepage, /Monthly rent/);
+  assert.match(homepage, /Move-in cash/);
+  assert.match(homepage, /Everyday costs/);
+  assert.match(homepage, /Living context/);
+});
