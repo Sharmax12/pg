@@ -86,14 +86,14 @@
       
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>PG accommodation<br class="hero-break"> in Delhi.</h1>
-          <p class="hero-lede">Search by neighbourhood or campus. Compare published rent, move-in deposits, room types and meal details, then confirm availability with the owner.</p>
+          <h1>Find a PG in Delhi.<br class="hero-break"><em>Compare with clarity.</em></h1>
+          <p class="hero-lede">Search by campus or neighbourhood. Compare rent, deposits, room setup and meal details before you contact the owner.</p>
           <form class="hero-search" action="/housing/" method="get">
             <label for="hero-locality">Where do you want to stay?</label>
             <div class="hero-search-row">
-              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Try Dwarka, NSUT or Karol Bagh">
+              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Try NSUT Dwarka, North Campus or Karol Bagh">
               <datalist id="hero-locality-suggestions">
-                <option value="Dwarka"></option><option value="NSUT Dwarka"></option><option value="DTU"></option>
+                <option value="Dwarka"></option><option value="NSUT Dwarka"></option><option value="NSUT East"></option><option value="NSUT West"></option><option value="DTU"></option><option value="IPU Dwarka"></option>
                 <option value="IIT Delhi"></option><option value="North Campus"></option><option value="South Campus"></option>
                 <option value="Satya Niketan"></option><option value="Laxmi Nagar"></option><option value="Karol Bagh"></option>
                 <option value="Mukherjee Nagar"></option><option value="Janakpuri"></option><option value="Hauz Khas"></option>
@@ -103,22 +103,30 @@
             </div>
             <p class="hero-search-note">Search published rooms by locality or campus. Suggestions are search terms, not a promise of availability.</p>
           </form>
-          <div class="hero-secondary"><a class="text-link" href="#budget">Calculate your PG budget <span aria-hidden="true">↓</span></a></div>
+          <nav class="hero-quick-search" aria-label="Popular starting points">
+            <span>Popular starting points</span>
+            <ul>
+              <li><a href="/housing/?locality=NSUT%20Dwarka">NSUT Dwarka</a></li>
+              <li><a href="/housing/?locality=North%20Campus">North Campus</a></li>
+              <li><a href="/housing/?locality=Satya%20Niketan">Satya Niketan</a></li>
+              <li><a href="/housing/?locality=Karol%20Bagh">Karol Bagh</a></li>
+            </ul>
+          </nav>
+          <div class="hero-secondary"><a class="text-link" href="#budget">See the full cost before you commit <span aria-hidden="true">↓</span></a></div>
           <p class="launch-note"><span class="pin-dot" aria-hidden="true"></span> Delhi · Search by locality or campus</p>
         </div>
         <div class="hero-visual"><figure class="comparison-preview" aria-labelledby="preview-caption">
-  <div class="preview-top"><span class="preview-brand">Habirove <span> / </span> Compare</span><span class="preview-kicker">Quote comparison</span></div>
-  <div class="preview-heading"><strong>Compare two Delhi PG quotes.</strong><span>Monthly costs in rupees</span></div>
-  <div class="preview-table-wrap"><table class="preview-table"><caption class="sr-only">Fields to compare for two PG room quotes</caption><thead><tr><th scope="col">Details</th><th scope="col">Room A<br><small>Single</small></th><th scope="col">Room B<br><small>Shared</small></th></tr></thead><tbody><tr><th scope="row">Monthly rent</th><td><strong>Add quote</strong></td><td><strong>Add quote</strong></td></tr><tr><th scope="row">Deposit</th><td>Add amount</td><td>Add amount</td></tr><tr><th scope="row">Meals</th><td>Ask owner</td><td>Ask owner</td></tr><tr><th scope="row">Electricity</th><td>Confirm</td><td>Confirm</td></tr></tbody></table></div>
-  
-  <figcaption id="preview-caption">Enter the figures from an owner’s quote. Habirove does not estimate market prices.</figcaption>
+  <div class="preview-top"><span class="preview-brand">Habirove <span> / </span> Room comparison</span><span class="preview-kicker">Illustrative worksheet</span></div>
+  <div class="preview-heading"><strong>A room is more than its rent.</strong><span>Keep the important details side by side.</span></div>
+  <div class="preview-table-wrap"><table class="preview-table"><caption class="sr-only">Illustrative fields to compare across two PG room quotes</caption><thead><tr><th scope="col">What to compare</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead><tbody><tr><th scope="row">Monthly rent</th><td><strong>Enter amount</strong></td><td><strong>Enter amount</strong></td></tr><tr><th scope="row">Deposit</th><td>Enter amount</td><td>Enter amount</td></tr><tr><th scope="row">Room setup</th><td>Single / shared</td><td>Single / shared</td></tr><tr><th scope="row">Meals &amp; utilities</th><td>Included / extra</td><td>Included / extra</td></tr></tbody></table></div>
+  <figcaption id="preview-caption">Illustrative comparison layout, not live listing data. Use the calculator below to compare your own quotes.</figcaption>
 </figure></div>
       </div>
     </section>
 
     <section class="section-pad budget-section" id="budget" aria-labelledby="budget-title">
       <div class="container budget-grid">
-        <div><h2 id="budget-title">Compare your <em>PG quotes.</em></h2><p>Enter the figures from a PG visit or an owner’s message. Add a second room to compare monthly costs and the cash you’ll need to move in.</p>
+        <div><h2 id="budget-title">See the full cost — <em>not just rent.</em></h2><p>Enter the figures from a PG visit or an owner’s message. Compare monthly costs, unknown extras and the cash you’ll need before move-in.</p>
           <div class="budget-result" aria-live="polite" aria-atomic="true"><span>ESTIMATED MONTHLY COST</span><strong id="monthly-total">—</strong><span>FIRST MONTH + DEPOSIT</span><strong id="upfront-total">—</strong><p id="budget-status">Enter your base rent to start. Blank extras are not included in the estimate.</p></div>
         </div>
         <div class="budget-panel"><form id="budget-form" autocomplete="off"><div id="quote-controls" hidden><div class="quote-switch" role="group" aria-label="Choose a quote to edit"><button type="button" data-quote="0" aria-pressed="true">Room A</button><button type="button" data-quote="1" aria-pressed="false">Add Room B</button></div></div><div class="budget-fields">
@@ -140,7 +148,7 @@
   </div>
 </section>
 
-    <section class="section-pad product-section decision-section" id="products" aria-labelledby="product-title"><div class="container editorial-split"><div class="section-heading"><span id="why-habirove"></span><span id="how-it-works"></span><h2 id="product-title">From search to<br><em>shortlist.</em></h2><p>Three things to get right before choosing your next home.</p></div><ol class="decision-list"><li><h3>Start with your routine.</h3><p>Check the actual commute to your campus or workplace and the type of room you need.</p></li><li><h3>Compare the full price.</h3><p>Include meals, deposits, utilities and other recurring expenses, not just rent.</p></li><li><h3>Ask before you commit.</h3><p>Check the room, hygiene, terms and applicable safety documents directly.</p></li></ol></div></section>
+    <section class="section-pad product-section decision-section" id="products" aria-labelledby="product-title"><div class="container editorial-split"><div class="section-heading"><span id="why-habirove"></span><span id="how-it-works"></span><h2 id="product-title">Choose with<br><em>better information.</em></h2><p>A practical shortlist starts with the questions that matter in everyday life.</p></div><ol class="decision-list"><li><h3>Start with your routine.</h3><p>Check the actual commute to your campus or workplace and the type of room you need.</p></li><li><h3>Compare the full price.</h3><p>Include meals, deposits, utilities and other recurring expenses, not just rent.</p></li><li><h3>Ask before you commit.</h3><p>Check the room, hygiene, terms and applicable safety documents directly.</p></li></ol></div></section>
 
     <section class="section-pad owners-section" id="owners" aria-labelledby="owners-title">
       <div class="container owners-grid"><div><h2 id="owners-title">List your <em>PG details.</em></h2><p>Our developing owner workspace helps you prepare structured accommodation submissions, revise details and follow moderation progress.</p><a class="button button-primary" href="#early-access">Join early access</a><p class="budget-note">Owner access depends on the app build and backend setup. Approval is not automatic publication or ownership verification.</p></div>
