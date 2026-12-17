@@ -19,3 +19,12 @@ Use native semantics, visible keyboard focus, Escape to dismiss mobile navigatio
 - The adjacent quote worksheet is illustrative only. It must never look like a live property card or use fabricated rents, photos, reviews or availability.
 - Keep the budget calculator immediately after the hero so visitors can compare owner-provided amounts before joining early access.
 - Keep the forest / ivory / gold identity and Manrope + DM Sans pairing. Use editorial dividers, strong type hierarchy and a responsive split layout rather than generic feature-card grids.
+
+## Premium homepage visual treatment
+
+- Use the locally hosted, optimised WebP interior image as concept photography in the homepage hero. The image is visual context, never a live listing, and must carry a visible caption and descriptive alt text.
+- Keep the hero search form as the primary action. The image supports the product story; it must not obscure the search field or become a fake room detail card.
+- Place a restrained comparison-factor band between the hero and budget calculator: rent, move-in cash, everyday costs, and living context.
+- Keep motion limited to a gentle image hover affordance; respect reduced-motion preferences. Do not autoplay video or add a video control unless a real, approved tour asset exists.
+- Keep the calculator and search readable on mobile, with the concept image stacked below the search content and its comparison note adapted to a compact layout.
+- Social preview imagery should use the same first-party concept asset, with metadata describing it as illustrative.
