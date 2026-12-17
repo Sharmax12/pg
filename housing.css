@@ -6,7 +6,7 @@
 .crumb { gap: 8px; font-size: 14px; }
 .crumb a, .desk-link, .desk-footer a { display: inline-flex; align-items: center; gap: .35em; min-height: 46px; font-weight: 650; color: #173d32; text-decoration: underline; text-underline-offset: .22em; }
 .desk-heading { max-width: 770px; margin: clamp(18px, 4vw, 44px) 0 clamp(30px, 5vw, 56px); }
-.desk-heading h1 { font: 650 clamp(38px, 6vw, 70px)/1.08 Manrope, system-ui, sans-serif; letter-spacing: -.045em; margin: 0 0 14px; overflow-wrap: anywhere; }
+.desk-heading h1 { font: 650 clamp(38px, 6vw, 70px)/1.08 Manrope, system-ui, sans-serif; letter-spacing: -.035em; margin: 0 0 14px; overflow-wrap: anywhere; }
 .desk-heading h1 em { color: #80591e; font-family: Georgia, serif; font-weight: 400; }
 .desk-heading p { font-size: clamp(16px, 1.7vw, 19px); max-width: 62ch; }
 .desk-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(200px, .85fr); gap: clamp(32px, 6vw, 86px); }
@@ -25,12 +25,13 @@
 .campus-notes h2:not(:first-child) { margin-top: 28px; }
 .campus-notes .button { margin-top: 12px; }
 .rooms { list-style: none; padding: 0; }
-.room-row { padding: 18px 0; border-bottom: 1px solid #d3cdbc; }
-.room-row h3 a { display: inline-block; padding-block: 8px; }
-.room-costs { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 12px 0 0; }
+.room-row { display: grid; gap: 12px; padding: 22px 0; border-bottom: 1px solid #d3cdbc; }
+.room-row h3 a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; text-decoration: underline; text-underline-offset: .2em; }
+.room-costs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(12px, 2.5vw, 26px); margin: 8px 0 0; }
+.room-costs > div { min-width: 0; padding: 11px 0; border-top: 1px solid #d3cdbc; }
 .desk dl { margin-left: 0; }
-.desk dt { color: #53645a; font-size: 14px; }
-.desk dd { margin: 4px 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.desk dt { color: #53645a; font-size: 13px; }
+.desk dd { margin: 5px 0 0; font-size: 16px; line-height: 1.4; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .detail-ledger { margin: 0 0 24px; max-width: 670px; }
 .detail-ledger > div { border-block-start: 1px solid #d3cdbc; padding: 12px 0; display: grid; grid-template-columns: minmax(95px, 1fr) 1.4fr; gap: 16px; align-items: baseline; }
 .enquiry-form { display: grid; gap: 20px; max-width: 520px; }
@@ -71,4 +72,19 @@
 .desk-filters .locality-filter { flex: 1 1 100%; }
 .desk-filters input[type="search"] { min-width: 0; min-height: 48px; }
 .desk-filters :is(input, select):focus-visible { outline: 3px solid #c99a45; outline-offset: 2px; }
-.filter-note { margin: -12px 0 20px; color: #53645a; font-size: 13px; line-height: 1.5; }
+.filter-note { margin: -12px 0 20px; color: #46564d; font-size: 14px; line-height: 1.6; }
+
+
+/* Owner-supplied listing information is visible before a decision or enquiry. */
+.owner-reported-note {
+  margin: 0 0 22px;
+  padding: 12px 0;
+  border-block: 1px solid #d3cdbc;
+  color: #46564d;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.owner-reported-note strong { color: #173d32; }
+@media (max-width: 480px) {
+  .room-costs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
