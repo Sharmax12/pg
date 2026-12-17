@@ -11,3 +11,11 @@ One dominant action per surface. The homepage leads with Delhi-wide PG discovery
 
 ## Accessibility and behavior
 Use native semantics, visible keyboard focus, Escape to dismiss mobile navigation, reduced-motion support, readable calculator states and persistent privacy notice. Locality search uses a plain text field with suggestions and must work by keyboard as well as touch. Maintain the existing form, download and calculator contracts. Do not introduce production live overlays, trackers or additional runtime libraries.
+
+## Homepage experience
+
+- Start with an actual locality/campus search form; it is the primary action, not a decorative link to a later section.
+- Offer a small set of direct campus/locality search shortcuts, but explain that search suggestions do not promise inventory.
+- The adjacent quote worksheet is illustrative only. It must never look like a live property card or use fabricated rents, photos, reviews or availability.
+- Keep the budget calculator immediately after the hero so visitors can compare owner-provided amounts before joining early access.
+- Keep the forest / ivory / gold identity and Manrope + DM Sans pairing. Use editorial dividers, strong type hierarchy and a responsive split layout rather than generic feature-card grids.
