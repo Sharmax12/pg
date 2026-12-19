@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Habirove">
-  <path d="M17 18c0-7 5-12 12-12h7v76c0 7-5 12-12 12h-7V18Z" fill="#132E28"/>
-  <path d="M64 6h7c7 0 12 5 12 12v76h-7c-7 0-12-5-12-12V6Z" fill="#132E28"/>
-  <path d="M17 55 46 34c3-2 6-2 9 0l28 21v19L50 54 17 74V55Z" fill="#B7C9A8"/>
-  <path d="M50 54 83 74v8c0 7-5 12-12 12h-7V76L50 67 36 76v18h-7c-7 0-12-5-12-12v-8l33-20Z" fill="#9FBA8B"/>
+  <defs><linearGradient id="sage" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#86A96F"/><stop offset="1" stop-color="#B7C9A8"/></linearGradient></defs>
+  <path d="M17 18c0-7 5-12 12-12h7v49H17V18Z" fill="#132E28"/>
+  <path d="M64 6h7c7 0 12 5 12 12v37H64V6Z" fill="#132E28"/>
+  <path d="M17 55 43 34c4-3 10-3 14 0l26 21v22c0 7-5 12-12 12H64V57L50 49 36 57v20c0 7-5 12-12 12H29c-7 0-12-5-12-12V55Z" fill="url(#sage)"/>
 </svg>
