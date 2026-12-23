@@ -16,8 +16,8 @@ A responsive static marketing site for Habirove (formerly PGFinders), using the 
 - `thanks.html` — post-signup confirmation page
 - `privacy.html` — launch-stage privacy notice for early-access signups
 - `robots.txt` and `sitemap.xml` — basic discovery metadata
-- `assets/pgfinders-mark.svg` — brand mark / favicon
-- `assets/pgfinders-linkedin-cover.png` — legacy LinkedIn cover artwork (replace before the full rebrand)
+- `assets/habirove-logo.png` — current house emblem used for the site logo and favicon
+- `assets/pgfinders-linkedin-cover.png` — legacy LinkedIn cover artwork, not referenced by current site pages
 - `netlify.toml` — static publish configuration and basic response headers
 
 ## Preview locally

@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Habirove | Find PGs &amp; Shared Accommodation in Delhi">
   <meta property="og:description" content="Search Delhi PGs by locality or campus. Compare rent, deposits, room types and meal details before contacting an owner.">
-  <link rel="icon" href="/assets/habirove-favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/assets/habirove-logo.png" type="image/png" sizes="200x200">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
       "@id": "https://www.habirove.com/#organization",
       "name": "Habirove",
       "url": "https://www.habirove.com/",
-      "logo": "https://www.habirove.com/assets/habirove-favicon.svg",
+      "logo": "https://www.habirove.com/assets/habirove-logo.png",
       "description": "Accommodation discovery for students and young professionals, starting in Delhi.",
       "alternateName": "PGFinders",
       "sameAs": [
@@ -68,7 +68,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#top" aria-label="Habirove home">
-        <img src="/assets/pgfinders-mark.svg" alt="" width="44" height="44">
+        <img src="/assets/habirove-logo.png" alt="" width="44" height="44">
         <span class="brand-word">habirove<span class="brand-dot">.</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
@@ -220,8 +220,50 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main"><a class="brand footer-brand" href="#top"><img src="/assets/pgfinders-mark.svg" alt="" width="42" height="42"><span class="brand-word">habirove<span class="brand-dot">.</span></span></a><p>PG discovery for students and young professionals in Delhi.</p><p class="founder-signature">Founded by Aniruddh Sharma</p><div class="footer-links"><a href="#budget">Budget calculator</a><a href="#owners">For owners</a><a href="https://www.linkedin.com/company/pgfinders" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/about.html">About us</a><a href="/download/">Android preview</a><a href="#housing-guides">Housing guides</a><a href="/privacy.html">Privacy</a></div></div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Habirove. Built with residents in mind.</span><span>Starting in Delhi, India.</span></div>
+    <div class="container footer-main">
+      <div class="footer-identity">
+        <a class="brand footer-brand" href="#top" aria-label="Habirove home">
+          <img src="/assets/habirove-logo.png" alt="" width="44" height="44">
+          <span class="brand-word">habirove<span class="brand-dot">.</span></span>
+        </a>
+        <p>PG discovery for students and young professionals in Delhi.</p>
+      </div>
+      <div class="footer-group">
+        <h2>Connect</h2>
+        <p>Questions or updates? Find us on LinkedIn.</p>
+        <a class="footer-social" href="https://www.linkedin.com/company/pgfinders" target="_blank" rel="noreferrer">
+          <span aria-hidden="true">in</span> LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <nav class="footer-group" aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/housing/">Find a PG</a></li>
+          <li><a href="#housing-guides">Housing guides</a></li>
+          <li><a href="#budget">Budget calculator</a></li>
+          <li><a href="/download/">Android preview</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-group" aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="#owners">For property owners</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-group" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy notice</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span class="footer-location">Starting in Delhi, India.</span>
+      <span class="footer-copyright">© <span id="year"></span> Habirove. Built with residents in mind.</span>
+      <a class="footer-back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
   <script src="/script.js" defer></script>
   <script src="/budget.js" defer></script>

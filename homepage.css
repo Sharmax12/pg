@@ -350,13 +350,97 @@ em,h1 em,h2 em,h3 em { font-style: normal; }
 .faq-list details { border-bottom: 1px solid var(--line); }
 .faq-list summary { color: var(--ink); font-weight: 700; }
 .faq-list details p { color: var(--muted); line-height: 1.65; }
-.site-footer { background: #0c192b; color: #e5ebf2; }
-.footer-brand .brand-word { color: #ffffff; }
+.site-footer { background: #09291e; color: #f3f5ef; }
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.55fr) repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 36px 28px;
+  padding-block: 74px 60px;
+  border-bottom: 1px solid rgba(235, 243, 234, .18);
+}
+.footer-identity { max-width: 330px; }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; color: #ffffff; }
+.footer-brand img { width: 44px; height: 44px; flex: 0 0 auto; object-fit: contain; }
+.footer-brand .brand-word {
+  color: #ffffff;
+  font: 800 clamp(38px, 3.8vw, 48px)/.95 "Archivo", sans-serif;
+  letter-spacing: -.07em;
+}
 .footer-brand .brand-dot { color: var(--lime); }
-.footer-main > p { color: #cbd5e2; }
-.founder-signature { color: var(--lime) !important; font-weight: 700; }
-.footer-links a,.footer-bottom { color: #cbd5e2; }
-.footer-links a:hover { color: var(--lime); }
+.footer-identity > p {
+  margin: 0 0 13px;
+  color: #cbd5ce;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.footer-group h2 {
+  margin: 7px 0 17px;
+  color: var(--lime);
+  font: 700 11px/1.3 "DM Sans", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.footer-group p {
+  margin: 0 0 10px;
+  color: #cbd5ce;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.footer-group ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-group a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #e1e8e2;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.footer-group a:hover,
+.footer-back-to-top:hover { color: var(--lime); }
+.footer-group .footer-social { gap: 9px; }
+.footer-social > span:first-child {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid rgba(225, 232, 226, .7);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.footer-social > span:last-child { color: #9eafa3; }
+.footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding-block: 20px 24px;
+  color: #aebdb2;
+  font-size: 12px;
+}
+.footer-copyright { text-align: center; }
+.footer-back-to-top {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  color: #cbd5ce;
+}
+.site-footer a:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
 
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
   outline: 3px solid var(--blue);
@@ -405,6 +489,10 @@ button,input { caret-color: var(--blue); }
   .home-hero-photo img { max-height: 420px; aspect-ratio: 1.35 / 1; }
   .early-card { grid-template-columns: 1fr; }
   .early-side { display: none; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .footer-identity { grid-column: 1 / -1; max-width: 450px; }
+  .footer-bottom { grid-template-columns: 1fr auto; }
+  .footer-location { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
   .nav-wrap { min-height: 70px; }
@@ -424,6 +512,12 @@ button,input { caret-color: var(--blue); }
   }
   .price-facts article:first-child { border-top: 0; }
   .early-card { padding: 25px 20px; }
+  .footer-main { gap: 22px 18px; padding-block: 48px 38px; }
+  .footer-brand .brand-word { font-size: 42px; }
+  .footer-brand img { width: 40px; height: 40px; }
+  .footer-group h2 { margin-top: 0; }
+  .footer-bottom { grid-template-columns: 1fr; gap: 7px; padding-block: 18px 22px; }
+  .footer-location,.footer-copyright,.footer-back-to-top { grid-column: 1; justify-self: start; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
