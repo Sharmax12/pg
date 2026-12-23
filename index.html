@@ -86,12 +86,11 @@
     <section class="hero home-hero section-pad" id="top">
       <div class="container home-hero-grid">
         <div class="home-hero-copy">
-          <h1>Find a PG in Delhi.<span>Compare before you visit.</span></h1>
-          <p class="hero-lede">Search student and young-professional accommodation by campus or neighbourhood. Compare owner-listed rent, deposits, room types and meals before you visit.</p>
+          <h1><span class="hero-title-main">Find a PG in Delhi.</span><span>Compare before you visit.</span></h1>
           <form class="hero-search" action="/housing/" method="get">
             <label for="hero-locality">Search by campus or neighbourhood</label>
             <div class="hero-search-row">
-              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Try NSUT Dwarka or North Campus" aria-describedby="hero-search-note">
+              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" enterkeyhint="search" spellcheck="false" placeholder="Try NSUT Dwarka or North Campus" aria-describedby="hero-search-note">
               <datalist id="hero-locality-suggestions">
                 <option value="Dwarka"></option><option value="NSUT Dwarka"></option><option value="NSUT East"></option><option value="NSUT West"></option><option value="DTU"></option><option value="IPU Dwarka"></option>
                 <option value="IIT Delhi"></option><option value="North Campus"></option><option value="South Campus"></option>
@@ -103,7 +102,13 @@
             </div>
             <p class="hero-search-note" id="hero-search-note">Owner-reported details. Confirm current rent, deposit and availability with the property before paying.</p>
           </form>
-          <p class="hero-search-examples">Popular searches <span>NSUT Dwarka</span><span>North Campus</span><span>Satya Niketan</span></p>
+          <nav class="hero-search-examples" aria-label="Popular searches">
+            <span>Popular searches</span>
+            <a href="/housing/?locality=NSUT%20Dwarka">NSUT Dwarka</a>
+            <a href="/housing/?locality=North%20Campus"><span aria-hidden="true">·</span>North Campus</a>
+            <a href="/housing/?locality=Satya%20Niketan"><span aria-hidden="true">·</span>Satya Niketan</a>
+          </nav>
+          <p class="hero-lede">Search student and young-professional accommodation by campus or neighbourhood. Compare owner-listed rent, deposits, room types and meals before you visit.</p>
         </div>
         <figure class="home-hero-photo">
           <img src="/assets/habirove-room-interior.webp" alt="Illustrative furnished shared-living room" width="480" height="320" fetchpriority="high" decoding="async">
