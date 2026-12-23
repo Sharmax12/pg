@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173d32">
+  <meta name="theme-color" content="#07864f">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <title>Habirove | Find PGs &amp; Shared Accommodation in Delhi</title>
@@ -14,7 +14,7 @@
   <link rel="icon" href="/assets/habirove-favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/assets/habirove-room-interior.webp" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/homepage.css">
@@ -86,12 +86,13 @@
     <section class="hero home-hero section-pad" id="top">
       <div class="container home-hero-grid">
         <div class="home-hero-copy">
-          <h1>Find a PG in Delhi.<span>Compare before you visit.</span></h1>
-          <p class="hero-lede">Habirove helps students and young professionals find and compare paying guest accommodation by campus or neighbourhood.</p>
+          <h1><span class="hero-word-top">Find your</span><span class="hero-word-main">PG.</span></h1>
+          <p class="hero-tagline">Near campus. <span>Without the guesswork.</span></p>
+          <p class="hero-lede">Habirove helps students and young professionals find and compare PG accommodation across Delhi. Check owner-listed rent, deposits, room types and meals before you visit.</p>
           <form class="hero-search" action="/housing/" method="get">
-            <label for="hero-locality">Where do you want to stay?</label>
+            <label for="hero-locality">Where in Delhi do you want to stay?</label>
             <div class="hero-search-row">
-              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Search a campus or neighbourhood" aria-describedby="hero-search-note">
+              <input id="hero-locality" name="locality" type="search" list="hero-locality-suggestions" maxlength="80" autocomplete="off" placeholder="Try NSUT Dwarka or North Campus" aria-describedby="hero-search-note">
               <datalist id="hero-locality-suggestions">
                 <option value="Dwarka"></option><option value="NSUT Dwarka"></option><option value="NSUT East"></option><option value="NSUT West"></option><option value="DTU"></option><option value="IPU Dwarka"></option>
                 <option value="IIT Delhi"></option><option value="North Campus"></option><option value="South Campus"></option>
@@ -99,12 +100,12 @@
                 <option value="Mukherjee Nagar"></option><option value="Janakpuri"></option><option value="Hauz Khas"></option>
                 <option value="Rohini"></option><option value="Jamia"></option>
               </datalist>
-              <button class="button button-primary" type="submit">Search Delhi PGs</button>
+              <button class="button button-primary" type="submit">Find PGs</button>
             </div>
             <p class="hero-search-note" id="hero-search-note">Search published rooms. Details and availability are owner-reported—confirm the room, charges and written terms before paying.</p>
           </form>
           <nav class="hero-quick-search" aria-label="Popular Delhi search areas">
-            <span>Try a popular starting point</span>
+            <span>Popular starting points</span>
             <ul>
               <li><a href="/housing/?locality=NSUT%20Dwarka">NSUT Dwarka</a></li>
               <li><a href="/housing/?locality=North%20Campus">North Campus</a></li>
@@ -115,7 +116,7 @@
         </div>
         <figure class="home-hero-photo">
           <img src="/assets/habirove-room-interior.webp" alt="Illustrative furnished shared-living room" width="480" height="320" fetchpriority="high" decoding="async">
-          <figcaption>Illustrative room image. Not a live Habirove listing.</figcaption>
+          <figcaption>Concept room image. Actual rooms vary; this is not a live listing.</figcaption>
         </figure>
       </div>
     </section>
