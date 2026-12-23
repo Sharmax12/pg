@@ -1,30 +1,29 @@
 # Habirove design direction
 
+## Brand idea
+Habirove is a student-housing discovery platform for Delhi. The brand should feel like a clear, confident guide through a city of neighbourhoods and campuses: useful, grounded and contemporary. It is not a playful food, beverage or lifestyle label.
+
 ## Visual identity
-Forest green (#173d32), warm ivory (#fbf9f4), muted gold (#c99a45), dark gold for text (#80591e), dark green ink (#162d26). The design should feel calm, practical and residential rather than a generic SaaS template.
+Use midnight blue (#17283E) as the anchor, clear periwinkle blue (#5269D8) as the active discovery colour, fresh citron (#D8EE75) for the primary action, and cool white / pale blue for supporting surfaces (#F8FAFC / #EAF0FA). Avoid the previous green-and-yellow poster treatment and avoid beige-heavy backgrounds. Keep the existing folded-ribbon H mark and its sage tones intact on the light header.
 
 ## Typography
-Manrope for headings and DM Sans for body text; restrained Georgia italic accent. Use readable 16px body copy, balanced headlines, visible focus and clear contrast. Gold is a brand accent, not low-contrast small text.
+Archivo for strong, direct display headlines and DM Sans for body copy, navigation and controls. Use confident scale and a compact rhythm, but not novelty bubble lettering. No italic headline accents and no tiny labels above headings.
 
-## Layout
-One dominant action per surface. The homepage leads with Delhi-wide PG discovery; the housing route supports locality or campus search, budget and room-type filters. Keep the result address visible and state that suggestions are search terms, not inventory promises. Prefer editorial sections and dividers to repeating cards, ornamental badges or floating overlays. Keep controls comfortably tappable, and switch two-column content to a single column on phones.
+## Composition
+The homepage uses a city-guide / architectural editorial language: clear alignment, measured spacing, strong horizontal rules, precise labels and a small number of confident colour fields. One large, unrotated room photograph anchors the hero beside a clear statement and a working locality/campus search. Avoid packaging-like overlaps, tilted product imagery, giant single-word lettering and decorative stickers.
 
-## Accessibility and behavior
-Use native semantics, visible keyboard focus, Escape to dismiss mobile navigation, reduced-motion support, readable calculator states and persistent privacy notice. Locality search uses a plain text field with suggestions and must work by keyboard as well as touch. Maintain the existing form, download and calculator contracts. Do not introduce production live overlays, trackers or additional runtime libraries.
+## Accuracy and trust
+Search published accommodation by Delhi locality or campus. Listing details, rent and availability are owner-reported; users must confirm current terms directly. Show owner-supplied prices on listings when available, but never invent prices, market statistics, ratings, availability, reviews, safety certification or verification claims. Early access is free and the website does not collect rent or booking payments. Publish resident feedback only after a real stay and with permission.
+
+## Accessibility and behaviour
+Preserve the existing search route, budget calculator, waitlist form contract, owner information, legal pages and mobile navigation. Keep keyboard access, visible focus, 44px minimum touch targets, readable contrast and reduced-motion support. The hero photograph is concept imagery, must be captioned and must never look like a live property listing.
 
 ## Homepage experience
-
-- Start with an actual locality/campus search form; it is the primary action, not a decorative link to a later section.
-- Offer a small set of direct campus/locality search shortcuts, but explain that search suggestions do not promise inventory.
-- The adjacent quote worksheet is illustrative only. It must never look like a live property card or use fabricated rents, photos, reviews or availability.
-- Keep the budget calculator immediately after the hero so visitors can compare owner-provided amounts before joining early access.
-- Keep the forest / ivory / gold identity and Manrope + DM Sans pairing. Use editorial dividers, strong type hierarchy and a responsive split layout rather than generic feature-card grids.
-
-## Premium homepage visual treatment
-
-- Use the locally hosted, optimised WebP interior image as concept photography in the homepage hero. The image is visual context, never a live listing, and must carry a visible caption and descriptive alt text.
-- Keep the hero search form as the primary action. The image supports the product story; it must not obscure the search field or become a fake room detail card.
-- Place a restrained comparison-factor band between the hero and budget calculator: rent, move-in cash, everyday costs, and living context.
-- Keep motion limited to a gentle image hover affordance; respect reduced-motion preferences. Do not autoplay video or add a video control unless a real, approved tour asset exists.
-- Keep the calculator and search readable on mobile, with the concept image stacked below the search content and its comparison note adapted to a compact layout.
-- Social preview imagery should use the same first-party concept asset, with metadata describing it as illustrative.
+- Three primary navigation links: Find a PG, Compare costs, For property owners.
+- One main hero action: Search PGs, submitting the locality/campus query to /housing/.
+- One large first-party WebP room image with a clear concept-image caption.
+- Upfront explanation of owner-set rent, deposits and additional living costs without fabricated amounts.
+- Keep the existing budget calculator, housing guides, owner information, early-access signup and short FAQ.
+- Use editorial rows and clear dividers instead of repeated identical cards.
+- No public reviews until authentic, consented resident feedback exists.
+- Design reference: the user-shared Swoop screenshot is a reference for confidence and visual impact only. Do not copy its food-brand palette, rounded display font, logo treatment, headline composition or packaging cues.
