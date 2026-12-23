@@ -1,30 +1,25 @@
 # Habirove design direction
 
 ## Visual identity
-Forest green (#173d32), warm ivory (#fbf9f4), muted gold (#c99a45), dark gold for text (#80591e), dark green ink (#162d26). The design should feel calm, practical and residential rather than a generic SaaS template.
+A confident residential green: deep evergreen (#0b493c), clear leaf green (#17664f), citrus-lime accent (#dff18b), cool mint (#e8f3ec), clean white (#fbfdfb) and dark green ink (#17352c). Use colour as a real surface, especially in the homepage hero and price-transparency band. Avoid beige-heavy panels and decorative gold.
 
 ## Typography
-Manrope for headings and DM Sans for body text; restrained Georgia italic accent. Use readable 16px body copy, balanced headlines, visible focus and clear contrast. Gold is a brand accent, not low-contrast small text.
+Sora for display headings and DM Sans for body copy and controls. Strong, upright, readable type; no italic headline accents and no tiny overlines above headings. Keep body copy around 16px with comfortable line length and clear focus states.
 
 ## Layout
-One dominant action per surface. The homepage leads with Delhi-wide PG discovery; the housing route supports locality or campus search, budget and room-type filters. Keep the result address visible and state that suggestions are search terms, not inventory promises. Prefer editorial sections and dividers to repeating cards, ornamental badges or floating overlays. Keep controls comfortably tappable, and switch two-column content to a single column on phones.
+Persuade visitors to search for a Delhi PG. The homepage opens with a direct statement of what Habirove does, one locality/campus search action and one large illustrative room photograph. Keep the primary navigation to three links. Use editorial lists and dividers rather than repeating same-size cards.
+
+## Accuracy and trust
+Show owner-reported rent and other charges where the listing supplies them; distinguish unknown details from included costs. State that early access is free and the website does not collect rent or booking payments. Do not invent market statistics, listing prices, ratings, availability, reviews, safety certification or verification claims. Publish resident feedback only with permission and only after a real stay.
 
 ## Accessibility and behavior
-Use native semantics, visible keyboard focus, Escape to dismiss mobile navigation, reduced-motion support, readable calculator states and persistent privacy notice. Locality search uses a plain text field with suggestions and must work by keyboard as well as touch. Maintain the existing form, download and calculator contracts. Do not introduce production live overlays, trackers or additional runtime libraries.
+Preserve the existing search route, budget calculator, waitlist form contract, owner information, legal pages and mobile navigation. Keep controls keyboard accessible with visible focus, minimum 44px touch targets, readable contrast and reduced-motion support. The hero photograph is concept imagery, must be captioned and must never appear to be an available property listing.
 
 ## Homepage experience
-
-- Start with an actual locality/campus search form; it is the primary action, not a decorative link to a later section.
-- Offer a small set of direct campus/locality search shortcuts, but explain that search suggestions do not promise inventory.
-- The adjacent quote worksheet is illustrative only. It must never look like a live property card or use fabricated rents, photos, reviews or availability.
-- Keep the budget calculator immediately after the hero so visitors can compare owner-provided amounts before joining early access.
-- Keep the forest / ivory / gold identity and Manrope + DM Sans pairing. Use editorial dividers, strong type hierarchy and a responsive split layout rather than generic feature-card grids.
-
-## Premium homepage visual treatment
-
-- Use the locally hosted, optimised WebP interior image as concept photography in the homepage hero. The image is visual context, never a live listing, and must carry a visible caption and descriptive alt text.
-- Keep the hero search form as the primary action. The image supports the product story; it must not obscure the search field or become a fake room detail card.
-- Place a restrained comparison-factor band between the hero and budget calculator: rent, move-in cash, everyday costs, and living context.
-- Keep motion limited to a gentle image hover affordance; respect reduced-motion preferences. Do not autoplay video or add a video control unless a real, approved tour asset exists.
-- Keep the calculator and search readable on mobile, with the concept image stacked below the search content and its comparison note adapted to a compact layout.
-- Social preview imagery should use the same first-party concept asset, with metadata describing it as illustrative.
+- Three-link main navigation: Find a PG, Compare costs, For property owners.
+- One primary hero action: Search Delhi PGs, which submits the locality/campus search to /housing/.
+- One large first-party WebP interior photograph, clearly labelled illustrative.
+- A concise pricing transparency section explaining owner-set rent, deposits, meals/utilities and free early access without making up amounts.
+- The existing budget calculator remains directly below the price explanation.
+- Keep housing guides, owner information, early-access signup and a short FAQ; remove duplicate product explanation sections.
+- No public reviews until authentic, consented resident feedback exists.
