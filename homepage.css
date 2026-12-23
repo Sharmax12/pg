@@ -363,3 +363,34 @@ button, input { caret-color: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Keep the mobile menu closed until the menu button is activated. */
+em { font-style: normal; }
+.home-hero h1, .price-transparency h2, .budget-section h2,
+.housing-editorial h2, .owners-section h2, .feedback-inner h2,
+.early-section h2, .faq-section h2, .guide-index h3, .owner-process h3 {
+  font-family: "Sora", sans-serif;
+}
+@media (max-width: 900px) {
+  .site-header { position: relative; z-index: 10; }
+  .menu-toggle { display: flex; }
+  .primary-nav:not(.open) { display: none; }
+  .primary-nav.open {
+    position: absolute;
+    z-index: 20;
+    top: 70px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 16px 32px rgba(7, 57, 47, .14);
+  }
+  .primary-nav.open a { min-height: 48px; padding: 10px 12px; }
+}
